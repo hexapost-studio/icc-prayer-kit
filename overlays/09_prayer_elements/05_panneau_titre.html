@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Panneau titre gauche</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:'Montserrat',sans-serif;}
+.left-panel{
+  position:absolute;
+  top:100px;left:60px;bottom:80px;width:560px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.left-eyebrow{font-size:11px;font-weight:700;letter-spacing:5px;color:rgba(255,180,80,.6);text-transform:uppercase;margin-bottom:16px;}
+.left-title{font-size:72px;font-weight:900;color:#fff;text-transform:uppercase;line-height:.95;letter-spacing:-1px;text-shadow:0 4px 40px rgba(255,100,0,.4);margin-bottom:8px;}
+.left-title .au{font-family:'Dancing Script',cursive;font-size:44px;color:#ffb347;font-weight:600;letter-spacing:0;line-height:1.2;display:block;}
+.accent-bar{width:60px;height:4px;background:linear-gradient(90deg,#ff8c00,#ffb347);border-radius:2px;margin:20px 0;}
+.left-date{font-size:14px;font-weight:400;letter-spacing:3px;color:rgba(255,180,80,.5);text-transform:uppercase;margin-top:4px;}
+.left-time{margin-top:24px;font-size:13px;font-weight:700;color:rgba(255,180,80,.5);letter-spacing:2px;text-transform:uppercase;}
+</style></head>
+<body>
+<div class="left-panel">
+  <div class="left-eyebrow">Session du jour</div>
+  <div class="left-title">
+    PRIÈRE
+    <span class="au">du Midi</span>
+  </div>
+  <div class="accent-bar"></div>
+  <div class="left-date" id="live-date"></div>
+  <div class="left-time">12h30 — 13h30</div>
+</div>
+<script>
+const days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const months=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const n=new Date();
+document.getElementById('live-date').textContent=days[n.getDay()]+' '+n.getDate()+' '+months[n.getMonth()]+' '+n.getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Barres oranges</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{width:1920px;height:1080px;overflow:hidden;background:transparent;}
+.bar{position:absolute;left:0;right:0;height:5px;background:linear-gradient(90deg,transparent,#ff8c00 30%,#ffb347 50%,#ff8c00 70%,transparent);}
+.bar-top{top:0;}.bar-bottom{bottom:0;}
+.light-line{
+  position:absolute;top:50%;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,150,50,.15) 30%,rgba(255,180,80,.3) 50%,rgba(255,150,50,.15) 70%,transparent);
+  transform:translateY(-1px);
+}
+</style></head>
+<body>
+<div class="bar bar-top"></div>
+<div class="bar bar-bottom"></div>
+<div class="light-line"></div>
+</body>
+</html>

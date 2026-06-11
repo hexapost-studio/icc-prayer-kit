@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ICC – À Bientôt</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:1920px; height:1080px; overflow:hidden;
+  font-family:'Montserrat', sans-serif;
+  background:#1a0800;
+}
+
+.bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 1400px 800px at 50% 30%, rgba(255,120,20,0.3) 0%, rgba(180,50,0,0.18) 45%, transparent 70%),
+    radial-gradient(ellipse 600px 400px at 15% 70%, rgba(140,40,0,0.1) 0%, transparent 60%),
+    linear-gradient(180deg, #3d1200 0%, #1a0800 55%, #0d0400 100%);
+}
+
+.texture {
+  position:absolute; inset:0; opacity:0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+
+/* Big sun behind */
+.sun-bg {
+  position:absolute; top:-300px; left:50%; transform:translateX(-50%);
+  width:1100px; height:1100px; opacity:0.5;
+}
+.sun-bg svg { width:100%; height:100%; }
+
+/* Top bar */
+.top-bar {
+  position:absolute; top:0; left:0; right:0; height:80px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 60px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+}
+
+.icc-logo { display:flex; align-items:center; gap:12px; }
+.icc-icon { width:42px; height:42px; border:1px solid rgba(255,255,255,0.5); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.icc-icon svg { width:24px; height:24px; }
+.icc-t1 { font-size:10px; font-weight:400; letter-spacing:2px; color:rgba(255,255,255,0.6); text-transform:uppercase; }
+.icc-t2 { font-size:12px; font-weight:700; letter-spacing:2px; color:#fff; text-transform:uppercase; }
+
+.abs-btn { background:#c0392b; border-radius:8px; padding:8px 14px; text-align:center; }
+.abs-btn span { font-size:11px; font-weight:700; color:#fff; letter-spacing:1px; display:block; }
+
+/* CENTER */
+.center {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center; width:1100px;
+  margin-top:20px;
+}
+
+/* Show logo */
+.show-logo-big {
+  margin-bottom:32px;
+}
+.show-logo-big .l1 {
+  font-size:22px; font-weight:900; letter-spacing:5px;
+  color:rgba(255,255,255,0.6); text-transform:uppercase;
+}
+.show-logo-big .l2-wrap {
+  display:flex; align-items:baseline; justify-content:center; gap:12px;
+}
+.show-logo-big .au {
+  font-family:'Dancing Script', cursive;
+  font-size:34px; color:#ffb347; font-weight:600;
+}
+.show-logo-big .l2 {
+  font-size:58px; font-weight:900; color:#fff; text-transform:uppercase; letter-spacing:3px;
+  text-shadow:0 4px 30px rgba(255,120,0,0.4);
+}
+
+.bye-text {
+  font-size:110px; font-weight:900; text-transform:uppercase;
+  color:#fff; letter-spacing:-3px; line-height:0.9;
+  text-shadow: 0 4px 60px rgba(255,100,0,0.5);
+  margin-bottom:16px;
+}
+
+.bye-sub {
+  font-size:22px; font-weight:400; letter-spacing:3px;
+  color:rgba(255,200,100,0.7); text-transform:uppercase;
+  margin-bottom:50px;
+}
+
+/* Next session pill */
+.next-pill {
+  display:inline-flex; align-items:center; gap:16px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,180,80,0.2);
+  border-radius:50px;
+  padding:14px 36px;
+}
+.next-dot { width:10px; height:10px; border-radius:50%; background:#ff8c00; }
+.next-text {
+  font-size:16px; font-weight:700; color:#fff; letter-spacing:2px; text-transform:uppercase;
+}
+.next-time {
+  font-size:20px; font-weight:900; color:#ffb347; letter-spacing:2px;
+}
+
+/* Bottom info bar */
+.info-bar {
+  position:absolute; bottom:0; left:0; right:0;
+  background:rgba(0,0,0,0.5);
+  padding:14px 60px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.info-item {
+  display:flex; align-items:center; gap:10px;
+}
+.info-icon { color:rgba(255,180,80,0.6); font-size:16px; }
+.info-text { font-size:12px; font-weight:400; color:rgba(255,255,255,0.6); letter-spacing:1px; text-transform:uppercase; }
+.info-divider { width:1px; height:24px; background:rgba(255,255,255,0.1); }
+
+@keyframes fadeInUp {
+  from { opacity:0; transform:translate(-50%,-46%); }
+  to   { opacity:1; transform:translate(-50%,-50%); }
+}
+.center { animation:fadeInUp 1s ease-out forwards; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="texture"></div>
+
+<!-- Sun -->
+<div class="sun-bg">
+  <svg viewBox="0 0 1100 1100" fill="none">
+    <defs>
+      <radialGradient id="sg2" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff9d00" stop-opacity="0.4"/>
+        <stop offset="50%" stop-color="#ff6b00" stop-opacity="0.2"/>
+        <stop offset="100%" stop-color="#c03000" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="550" cy="550" r="540" fill="url(#sg2)"/>
+    <circle cx="550" cy="550" r="460" stroke="rgba(255,180,80,0.1)" stroke-width="1" fill="none"/>
+    <circle cx="550" cy="550" r="380" stroke="rgba(255,160,60,0.12)" stroke-width="1.5" fill="none"/>
+    <circle cx="550" cy="550" r="300" stroke="rgba(255,140,40,0.15)" stroke-width="1" fill="none"/>
+  </svg>
+</div>
+
+<!-- Top bar -->
+<div class="top-bar">
+  <div class="icc-logo">
+    <div class="icc-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 2 C12 2 6 7 6 13 C6 17 8.7 20 12 20 C15.3 20 18 17 18 13 C18 7 12 2 12 2Z" stroke="white" stroke-width="1.2" fill="none"/>
+        <path d="M7.5 11 Q12 8 16.5 11" stroke="white" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="icc-t1">Impact Centre Chrétien</div>
+      <div class="icc-t2">Bordeaux-Ville</div>
+    </div>
+  </div>
+  <div class="abs-btn">
+    <span>ABONNEZ-</span>
+    <span>VOUS !</span>
+  </div>
+</div>
+
+<!-- Center -->
+<div class="center">
+  <div class="show-logo-big">
+    <div class="l1">Prière</div>
+    <div class="l2-wrap">
+      <span class="au">du</span><span class="l2">MIDI</span>
+    </div>
+  </div>
+  <div class="bye-text">À BIENTÔT !</div>
+  <div class="bye-sub">Merci d'avoir prié avec nous · 13h30</div>
+  <div class="next-pill">
+    <div class="next-dot"></div>
+    <span class="next-text">Prochaine session</span>
+    <span class="next-time">Demain · 12h30</span>
+  </div>
+</div>
+
+<!-- Bottom info -->
+<div class="info-bar">
+  <div class="info-item">
+    <span class="info-icon">📍</span>
+    <span class="info-text">73 Cours Édouard Vaillant, 33300 Bordeaux</span>
+  </div>
+  <div class="info-divider"></div>
+  <div class="info-item">
+    <span class="info-icon">🚋</span>
+    <span class="info-text">Tram B – Arrêt Les Hangars ou La Cité du Vin</span>
+  </div>
+  <div class="info-divider"></div>
+  <div class="info-item">
+    <span class="info-icon">📱</span>
+    <span class="info-text">@ICCBORDEAUX</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ICC – Webcam Frame</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:1920px; height:1080px; overflow:hidden;
+  font-family:'Montserrat', sans-serif;
+  background:transparent;
+}
+
+/* ── WEBCAM FRAME ──
+   Position bottom-left, 400x300 px camera zone
+   Adjust in OBS to match your camera source size */
+.cam-frame {
+  position:absolute;
+  bottom:110px; left:50px;
+  width:420px; height:300px;
+}
+
+/* Transparent camera hole */
+.cam-hole {
+  position:absolute;
+  inset:18px;
+  background:transparent;
+  border-radius:8px;
+  /* This area is where OBS places the camera source BEHIND this overlay */
+}
+
+/* Main border frame */
+.cam-border {
+  position:absolute; inset:0;
+  border-radius:14px;
+  border:3px solid transparent;
+  background:
+    linear-gradient(#1a0800,#1a0800) padding-box,
+    linear-gradient(135deg, #ff9500, #ff6b00, #ffb347, #ff4500) border-box;
+}
+
+/* Inner glow ring */
+.cam-glow {
+  position:absolute; inset:3px;
+  border-radius:11px;
+  border:1px solid rgba(255,150,0,0.2);
+  pointer-events:none;
+}
+
+/* Corner accents */
+.corner { position:absolute; width:28px; height:28px; }
+.corner::before, .corner::after {
+  content:''; position:absolute;
+  background:linear-gradient(135deg, #ff9500, #ffb347);
+  border-radius:2px;
+}
+.corner::before { width:100%; height:3px; top:0; left:0; }
+.corner::after  { width:3px; height:100%; top:0; left:0; }
+
+.c-tl { top:-2px; left:-2px; }
+.c-tr { top:-2px; right:-2px; transform:scaleX(-1); }
+.c-bl { bottom:-2px; left:-2px; transform:scaleY(-1); }
+.c-br { bottom:-2px; right:-2px; transform:scale(-1); }
+
+/* Name tag at bottom of frame */
+.name-tag {
+  position:absolute;
+  bottom:-18px; left:50%; transform:translateX(-50%);
+  background:linear-gradient(135deg, #ff8c00, #ff5500);
+  border-radius:30px;
+  padding:6px 24px;
+  white-space:nowrap;
+  display:flex; align-items:center; gap:10px;
+}
+.name-tag .nt-icon {
+  width:22px; height:22px; border-radius:50%;
+  background:rgba(255,255,255,0.2);
+  display:flex; align-items:center; justify-content:center;
+}
+.name-tag .nt-icon svg { width:13px; height:13px; }
+.name-tag .nt-name {
+  font-size:13px; font-weight:900; color:#fff; letter-spacing:1px; text-transform:uppercase;
+}
+.name-tag .nt-role {
+  font-size:10px; font-weight:400; color:rgba(255,255,255,0.75); letter-spacing:1px; text-transform:uppercase;
+}
+
+/* Top label on frame */
+.top-label {
+  position:absolute;
+  top:-14px; left:20px;
+  background:#1a0800;
+  border:1.5px solid #ff8c00;
+  border-radius:20px;
+  padding:4px 14px;
+  display:flex; align-items:center; gap:6px;
+}
+.live-dot { width:7px; height:7px; border-radius:50%; background:#ff4444; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.live-dot { animation:blink 1.5s infinite; }
+.top-label span {
+  font-size:10px; font-weight:700; color:#ff8c00; letter-spacing:2px; text-transform:uppercase;
+}
+
+/* Subtle side glow */
+.side-glow {
+  position:absolute; inset:0;
+  border-radius:14px;
+  box-shadow: 0 0 30px rgba(255,120,0,0.15), inset 0 0 20px rgba(255,120,0,0.05);
+  pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<div class="cam-frame">
+  <!-- Transparent hole for camera -->
+  <div class="cam-hole"></div>
+
+  <!-- Decorative border -->
+  <div class="cam-border"></div>
+  <div class="cam-glow"></div>
+  <div class="side-glow"></div>
+
+  <!-- Corner accents -->
+  <div class="corner c-tl"></div>
+  <div class="corner c-tr"></div>
+  <div class="corner c-bl"></div>
+  <div class="corner c-br"></div>
+
+  <!-- Live badge top -->
+  <div class="top-label">
+    <div class="live-dot"></div>
+    <span>En direct</span>
+  </div>
+
+  <!-- Name tag bottom -->
+  <div class="name-tag">
+    <div class="nt-icon">
+      <svg viewBox="0 0 13 13" fill="none">
+        <circle cx="6.5" cy="4.5" r="2.5" stroke="white" stroke-width="1.2"/>
+        <path d="M1 12 C1 9 3.5 7.5 6.5 7.5 C9.5 7.5 12 9 12 12" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="nt-name" id="speaker-name">ICC Bordeaux</div>
+      <div class="nt-role" id="speaker-role">Prière du Midi · 12h30</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+    "bitrate": 6000,
+    "buffer_size": 6000,
+    "crf": 23,
+    "id": "obs_x264",
+    "keyint_sec": 2,
+    "preset": "veryfast",
+    "profile": "high",
+    "psycho_aq": true,
+    "rate_control": "CBR",
+    "tune": "",
+    "x264opts": ""
+}

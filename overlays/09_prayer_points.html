@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ICC – Points de Prière</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:1920px; height:1080px; overflow:hidden;
+  font-family:'Montserrat', sans-serif;
+  background:#100600;
+}
+.bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 900px 700px at 20% 50%, rgba(255,100,0,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 600px 500px at 90% 30%, rgba(180,60,0,0.1) 0%, transparent 60%),
+    linear-gradient(160deg, #1e0800 0%, #100600 60%, #080300 100%);
+}
+.bar-top, .bar-bottom {
+  position:absolute; left:0; right:0; height:5px;
+  background:linear-gradient(90deg, transparent, #ff8c00 30%, #ffb347 50%, #ff8c00 70%, transparent);
+}
+.bar-top { top:0; } .bar-bottom { bottom:0; }
+
+/* TOP BAR */
+.top-bar {
+  position:absolute; top:0; left:0; right:0; height:80px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 60px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent);
+}
+.icc-logo { display:flex; align-items:center; gap:12px; }
+.icc-icon { width:40px; height:40px; border:1px solid rgba(255,255,255,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.icc-icon svg { width:22px; height:22px; }
+.icc-t1 { font-size:10px; font-weight:400; letter-spacing:2px; color:rgba(255,255,255,0.5); text-transform:uppercase; }
+.icc-t2 { font-size:12px; font-weight:700; letter-spacing:2px; color:#fff; text-transform:uppercase; }
+.live-badge { background:rgba(255,68,68,0.2); border:1px solid #ff4444; border-radius:20px; padding:6px 20px; display:flex; align-items:center; gap:8px; }
+.live-dot { width:8px; height:8px; border-radius:50%; background:#ff4444; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}} .live-dot{animation:blink 1.5s infinite;}
+.live-badge span { font-size:12px; font-weight:700; color:#ff6666; letter-spacing:2px; }
+
+/* LEFT SIDE – big title */
+.left-panel {
+  position:absolute;
+  top:100px; left:60px; bottom:80px;
+  width:560px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.left-eyebrow {
+  font-size:11px; font-weight:700; letter-spacing:5px; color:rgba(255,180,80,0.6);
+  text-transform:uppercase; margin-bottom:16px;
+}
+.left-title {
+  font-size:72px; font-weight:900; color:#fff; text-transform:uppercase;
+  line-height:0.95; letter-spacing:-1px;
+  text-shadow:0 4px 40px rgba(255,100,0,0.4);
+  margin-bottom:8px;
+}
+.left-title .au {
+  font-family:'Dancing Script', cursive;
+  font-size:44px; color:#ffb347; font-weight:600;
+  letter-spacing:0; line-height:1.2; display:block;
+}
+.left-date {
+  font-size:14px; font-weight:400; letter-spacing:3px;
+  color:rgba(255,180,80,0.5); text-transform:uppercase; margin-top:24px;
+}
+/* Orange accent bar */
+.accent-bar {
+  width:60px; height:4px;
+  background:linear-gradient(90deg, #ff8c00, #ffb347);
+  border-radius:2px; margin:20px 0;
+}
+
+/* RIGHT SIDE – prayer points */
+.right-panel {
+  position:absolute;
+  top:90px; right:60px; bottom:80px;
+  width:1160px;
+  display:flex; flex-direction:column; justify-content:center;
+  gap:0;
+}
+.section-label {
+  font-size:10px; font-weight:700; letter-spacing:5px;
+  color:rgba(255,180,80,0.5); text-transform:uppercase;
+  margin-bottom:20px; padding-left:24px;
+  border-left:3px solid rgba(255,140,0,0.3);
+}
+
+/* Prayer point cards */
+.point-list { display:flex; flex-direction:column; gap:14px; }
+
+.point-item {
+  display:flex; align-items:flex-start; gap:20px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,140,0,0.1);
+  border-left:4px solid #ff8c00;
+  border-radius:0 12px 12px 0;
+  padding:18px 24px;
+  opacity:0;
+  animation:slideIn 0.5s ease-out forwards;
+}
+.point-item:nth-child(1){animation-delay:0.1s}
+.point-item:nth-child(2){animation-delay:0.2s}
+.point-item:nth-child(3){animation-delay:0.3s}
+.point-item:nth-child(4){animation-delay:0.4s}
+.point-item:nth-child(5){animation-delay:0.5s}
+.point-item.done { border-left-color:rgba(255,140,0,0.3); opacity:0.4; animation:none; opacity:0.4; }
+.point-item.active { border-left-color:#ff8c00; background:rgba(255,140,0,0.07); }
+
+@keyframes slideIn {
+  from { opacity:0; transform:translateX(20px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+.point-num {
+  font-size:22px; font-weight:900; color:#ff8c00; min-width:32px;
+  line-height:1; margin-top:2px;
+}
+.point-active .point-num { color:#ffb347; }
+
+.point-body {}
+.point-title {
+  font-size:22px; font-weight:900; color:#fff;
+  text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;
+}
+.point-desc {
+  font-size:13px; font-weight:400; color:rgba(255,255,255,0.5);
+  letter-spacing:0.5px; line-height:1.4;
+}
+.point-verse {
+  display:inline-block; margin-top:6px;
+  background:rgba(255,140,0,0.12);
+  border-radius:20px; padding:3px 14px;
+  font-size:11px; font-weight:700; color:#ffb347; letter-spacing:1px;
+}
+
+/* Active indicator */
+.active-arrow {
+  margin-left:auto; color:#ff8c00; font-size:20px; align-self:center;
+}
+
+/* Subscribe */
+.sub-btn { position:absolute; bottom:0; right:0; background:#c0392b; border-top-left-radius:8px; padding:12px 16px; text-align:center; }
+.sub-btn span { font-size:11px; font-weight:700; color:#fff; letter-spacing:1px; display:block; }
+
+/* Divider */
+.divider {
+  position:absolute; top:100px; bottom:80px;
+  left:640px; width:1px;
+  background:linear-gradient(180deg, transparent, rgba(255,140,0,0.2) 20%, rgba(255,140,0,0.2) 80%, transparent);
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="bar-top"></div>
+<div class="bar-bottom"></div>
+
+<!-- Top bar -->
+<div class="top-bar">
+  <div class="icc-logo">
+    <div class="icc-icon">
+      <svg viewBox="0 0 22 22" fill="none">
+        <path d="M11 2C11 2 5 7 5 13C5 16.9 7.7 20 11 20C14.3 20 17 16.9 17 13C17 7 11 2 11 2Z" stroke="white" stroke-width="1.2" fill="none"/>
+        <path d="M7 11 Q11 8 15 11" stroke="white" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="icc-t1">Impact Centre Chrétien</div>
+      <div class="icc-t2">Bordeaux-Ville</div>
+    </div>
+  </div>
+  <div class="live-badge">
+    <div class="live-dot"></div>
+    <span>EN DIRECT</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Left panel -->
+<div class="left-panel">
+  <div class="left-eyebrow">Session du jour</div>
+  <div class="left-title">
+    PRIÈRE
+    <span class="au">du Midi</span>
+  </div>
+  <div class="accent-bar"></div>
+  <div class="left-date" id="live-date">—</div>
+  <div style="margin-top:24px; font-size:13px; font-weight:700; color:rgba(255,180,80,0.5); letter-spacing:2px; text-transform:uppercase;">12h30 — 13h30</div>
+</div>
+
+<!-- Right panel -->
+<div class="right-panel">
+  <div class="section-label">Points de prière du jour</div>
+  <div class="point-list">
+
+    <div class="point-item done">
+      <div class="point-num">01</div>
+      <div class="point-body">
+        <div class="point-title">Louange &amp; Adoration</div>
+        <div class="point-desc">Entrer dans Sa présence avec des actions de grâce</div>
+        <span class="point-verse">Psaume 100</span>
+      </div>
+    </div>
+
+    <div class="point-item active">
+      <div class="point-num">02</div>
+      <div class="point-body">
+        <div class="point-title">La Nation &amp; les Autorités</div>
+        <div class="point-desc">Prier pour la France, le gouvernement et la paix</div>
+        <span class="point-verse">1 Timothée 2:1-2</span>
+      </div>
+      <div class="active-arrow">▶</div>
+    </div>
+
+    <div class="point-item">
+      <div class="point-num">03</div>
+      <div class="point-body">
+        <div class="point-title">L'Église &amp; le Réveil</div>
+        <div class="point-desc">Pour l'unité du Corps de Christ en France et en Europe</div>
+        <span class="point-verse">Jean 17:21</span>
+      </div>
+    </div>
+
+    <div class="point-item">
+      <div class="point-num">04</div>
+      <div class="point-body">
+        <div class="point-title">Les Familles &amp; la Jeunesse</div>
+        <div class="point-desc">Protection divine sur nos foyers et nos enfants</div>
+        <span class="point-verse">Josué 24:15</span>
+      </div>
+    </div>
+
+    <div class="point-item">
+      <div class="point-num">05</div>
+      <div class="point-body">
+        <div class="point-title">Besoins Personnels</div>
+        <div class="point-desc">Guérisons, délivrances, percées financières</div>
+        <span class="point-verse">Philippiens 4:6</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="sub-btn">
+  <span>ABONNEZ-</span>
+  <span>VOUS !</span>
+</div>
+
+<script>
+const days = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const now = new Date();
+document.getElementById('live-date').textContent =
+  days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+</script>
+</body>
+</html>

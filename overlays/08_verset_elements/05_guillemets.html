@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Guillemets décoratifs</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{width:1920px;height:1080px;overflow:hidden;background:transparent;}
+.verse-area{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:1300px;text-align:center;
+}
+.open-quote,.close-quote{
+  font-family:'Dancing Script',cursive;
+  font-size:200px;color:rgba(255,140,0,.15);
+  display:block;line-height:0.6;
+}
+.close-quote{line-height:0.3;text-align:right;margin-top:10px;}
+/* spacer to match verse height */
+.spacer{height:200px;}
+</style></head>
+<body>
+<div class="verse-area">
+  <span class="open-quote">"</span>
+  <div class="spacer"></div>
+  <span class="close-quote">"</span>
+</div>
+</body>
+</html>

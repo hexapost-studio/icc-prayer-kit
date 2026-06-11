@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ICC – Alertes Stream</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:1920px; height:1080px; overflow:hidden;
+  font-family:'Montserrat', sans-serif;
+  background:transparent;
+}
+
+/* Alert positioned top-center */
+.alert-wrap {
+  position:absolute;
+  top:100px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:16px;
+  pointer-events:none;
+}
+
+/* Single alert card */
+.alert-card {
+  display:flex; align-items:center; gap:0;
+  border-radius:50px;
+  overflow:hidden;
+  opacity:0;
+  transform:translateY(-30px) scale(0.95);
+  box-shadow:0 8px 40px rgba(255,100,0,0.3);
+  animation: alertIn 0.5s cubic-bezier(0.2,0.8,0.3,1) forwards,
+             alertOut 0.5s ease-in 5.5s forwards;
+  min-width:500px;
+}
+@keyframes alertIn {
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes alertOut {
+  to { opacity:0; transform:translateY(-20px) scale(0.95); }
+}
+
+/* Icon block */
+.alert-icon {
+  width:72px; height:72px; flex-shrink:0;
+  background:linear-gradient(135deg, #ff9500, #ff5500);
+  display:flex; align-items:center; justify-content:center;
+}
+.alert-icon svg { width:36px; height:36px; }
+.alert-icon.viewer-icon { background:linear-gradient(135deg, #ff9500, #ff5500); }
+.alert-icon.prayer-icon { background:linear-gradient(135deg, #a855f7, #7c3aed); }
+.alert-icon.share-icon  { background:linear-gradient(135deg, #22c55e, #16a34a); }
+
+/* Text block */
+.alert-body {
+  background:#fff;
+  padding:0 30px; height:72px;
+  display:flex; flex-direction:column; justify-content:center;
+  flex:1;
+}
+.alert-title {
+  font-size:13px; font-weight:700; color:#ff6b00;
+  letter-spacing:2px; text-transform:uppercase; margin-bottom:3px;
+}
+.alert-name {
+  font-size:22px; font-weight:900; color:#1a0800;
+  letter-spacing:0.5px;
+}
+.alert-sub {
+  font-size:12px; font-weight:400; color:#888;
+  letter-spacing:0.5px;
+}
+
+/* Demo: show all three alerts stacked */
+.alert-card:nth-child(2) { animation-delay:2s; }
+.alert-card:nth-child(3) { animation-delay:4s; }
+</style>
+</head>
+<body>
+
+<div class="alert-wrap">
+
+  <!-- New viewer alert -->
+  <div class="alert-card">
+    <div class="alert-icon viewer-icon">
+      <svg viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="13" r="6" stroke="white" stroke-width="2"/>
+        <path d="M6 32 C6 25 11 21 18 21 C25 21 30 25 30 32" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="alert-body">
+      <div class="alert-title">Nouveau spectateur</div>
+      <div class="alert-name" id="viewer-name">Marie Dubois</div>
+      <div class="alert-sub">Bienvenue dans le temps de prière !</div>
+    </div>
+  </div>
+
+  <!-- Prayer request alert -->
+  <div class="alert-card">
+    <div class="alert-icon prayer-icon">
+      <svg viewBox="0 0 36 36" fill="none">
+        <path d="M18 8 C18 8 10 14 10 21 C10 25.4 13.6 29 18 29 C22.4 29 26 25.4 26 21 C26 14 18 8 18 8Z" stroke="white" stroke-width="2" fill="none"/>
+        <path d="M13 19 Q18 16 23 19" stroke="white" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="alert-body">
+      <div class="alert-title">Demande de prière</div>
+      <div class="alert-name" id="prayer-name">Jean-Pierre K.</div>
+      <div class="alert-sub">a soumis une demande de prière</div>
+    </div>
+  </div>
+
+  <!-- Share alert -->
+  <div class="alert-card">
+    <div class="alert-icon share-icon">
+      <svg viewBox="0 0 36 36" fill="none">
+        <circle cx="28" cy="9" r="4" stroke="white" stroke-width="2"/>
+        <circle cx="8" cy="18" r="4" stroke="white" stroke-width="2"/>
+        <circle cx="28" cy="27" r="4" stroke="white" stroke-width="2"/>
+        <path d="M12 16 L24 11" stroke="white" stroke-width="2"/>
+        <path d="M12 20 L24 25" stroke="white" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="alert-body">
+      <div class="alert-title">Partage</div>
+      <div class="alert-name" id="share-name">Sophie M.</div>
+      <div class="alert-sub">a partagé le live — Merci !</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

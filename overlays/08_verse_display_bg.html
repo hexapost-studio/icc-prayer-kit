@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ICC – Fond Verset</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:1920px; height:1080px; overflow:hidden;
+  background:#100600;
+}
+.bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 1000px 600px at 50% 50%, rgba(255,100,0,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 500px 400px at 10% 20%, rgba(255,80,0,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 400px at 90% 80%, rgba(200,60,0,0.06) 0%, transparent 60%),
+    linear-gradient(160deg, #1e0800 0%, #100600 50%, #080300 100%);
+}
+.light-line {
+  position:absolute; top:50%; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,150,50,0.15) 30%, rgba(255,180,80,0.3) 50%, rgba(255,150,50,0.15) 70%, transparent);
+  transform:translateY(-1px);
+}
+.bar-top, .bar-bottom {
+  position:absolute; left:0; right:0; height:5px;
+  background:linear-gradient(90deg, transparent, #ff8c00 30%, #ffb347 50%, #ff8c00 70%, transparent);
+}
+.bar-top { top:0; } .bar-bottom { bottom:0; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="light-line"></div>
+<div class="bar-top"></div>
+<div class="bar-bottom"></div>
+</body>
+</html>

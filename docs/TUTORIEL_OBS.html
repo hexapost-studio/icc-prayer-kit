@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutoriel OBS — ICC Prière du Midi</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #ff8c00;
+  --orange2: #ff6b00;
+  --gold: #ffb347;
+  --dark: #100600;
+  --dark2: #1a0800;
+  --dark3: #2a0e00;
+  --red: #c0392b;
+  --text: #f0e8dc;
+  --muted: rgba(255,200,120,0.55);
+  --card-bg: rgba(30,10,0,0.7);
+  --border: rgba(255,140,0,0.18);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family:'Montserrat', sans-serif;
+  background:
+    radial-gradient(ellipse 1200px 800px at 50% 30%, rgba(255,90,0,0.08) 0%, transparent 65%),
+    linear-gradient(160deg, #1e0800 0%, #100600 60%, #080300 100%);
+  min-height:100vh;
+  color: var(--text);
+  display:flex;
+}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar {
+  position:fixed; top:0; left:0; bottom:0;
+  width:280px;
+  background:rgba(10,3,0,0.92);
+  border-right:1px solid var(--border);
+  overflow-y:auto;
+  padding:0 0 40px 0;
+  z-index:100;
+}
+.sidebar-header {
+  padding:28px 24px 20px;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,100,0,0.06);
+}
+.sidebar-logo {
+  display:flex; align-items:center; gap:10px; margin-bottom:8px;
+}
+.sidebar-logo .dot {
+  width:34px; height:34px;
+  border:1px solid rgba(255,180,80,0.4);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; color:var(--gold);
+}
+.sidebar-logo .title { font-size:12px; font-weight:700; letter-spacing:2px; color:var(--orange); text-transform:uppercase; }
+.sidebar-logo .sub   { font-size:10px; letter-spacing:1px; color:var(--muted); }
+.sidebar-badge {
+  display:inline-block; background:rgba(255,140,0,0.15);
+  border:1px solid rgba(255,140,0,0.3);
+  border-radius:20px; padding:3px 12px;
+  font-size:9px; font-weight:700; letter-spacing:2px; color:var(--orange); text-transform:uppercase;
+}
+
+.nav-section {
+  padding:16px 0 4px 0;
+}
+.nav-label {
+  padding:0 20px 6px;
+  font-size:8px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  color:rgba(255,140,0,0.4);
+}
+.nav-item {
+  display:block; padding:9px 20px;
+  font-size:12px; font-weight:500; color:rgba(255,220,160,0.7);
+  text-decoration:none;
+  border-left:2px solid transparent;
+  transition:all 0.2s;
+}
+.nav-item:hover, .nav-item.active {
+  color:var(--orange);
+  border-left-color:var(--orange);
+  background:rgba(255,140,0,0.06);
+}
+.nav-item .num {
+  display:inline-block; width:20px; height:20px; line-height:20px;
+  background:rgba(255,140,0,0.12); border-radius:4px;
+  text-align:center; font-size:10px; font-weight:700;
+  margin-right:8px; color:var(--orange);
+}
+
+/* ═══ MAIN ═══ */
+.main {
+  margin-left:280px;
+  padding:48px 60px;
+  max-width:1100px;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  text-align:center; padding:60px 40px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:var(--card-bg);
+  margin-bottom:48px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse 600px 400px at 50% 60%, rgba(255,100,0,0.07) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-title {
+  font-size:42px; font-weight:900; letter-spacing:-1px;
+  background:linear-gradient(135deg, #ff8c00, #ffb347, #ff6b00);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:12px;
+}
+.hero-sub {
+  font-size:14px; color:var(--muted); letter-spacing:3px; text-transform:uppercase; font-weight:600;
+  margin-bottom:24px;
+}
+.hero-desc { font-size:15px; color:rgba(255,220,180,0.7); line-height:1.7; max-width:680px; margin:0 auto; }
+
+/* ═══ SECTIONS ═══ */
+.section {
+  margin-bottom:56px;
+  scroll-margin-top:80px;
+}
+.section-title {
+  display:flex; align-items:center; gap:14px;
+  margin-bottom:28px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--border);
+}
+.section-num {
+  width:42px; height:42px; border-radius:10px;
+  background:linear-gradient(135deg, #ff8c00, #ff5500);
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; font-weight:900; color:white;
+  flex-shrink:0;
+}
+.section-title h2 {
+  font-size:22px; font-weight:800; color:white; letter-spacing:-0.5px;
+}
+.section-title p {
+  font-size:12px; color:var(--muted); margin-top:2px;
+}
+
+/* ═══ CARDS ═══ */
+.card {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px 28px;
+  margin-bottom:20px;
+}
+.card-title {
+  font-size:14px; font-weight:700; color:var(--gold);
+  margin-bottom:14px; letter-spacing:1px; text-transform:uppercase;
+  display:flex; align-items:center; gap:8px;
+}
+.card-title::before {
+  content:''; display:block; width:4px; height:16px;
+  background:linear-gradient(#ff8c00, #ff5500); border-radius:2px;
+}
+
+/* ═══ STEPS ═══ */
+.steps { list-style:none; counter-reset:step; }
+.step {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:14px 0;
+  border-bottom:1px solid rgba(255,140,0,0.07);
+  counter-increment:step;
+}
+.step:last-child { border-bottom:none; }
+.step-num {
+  min-width:28px; height:28px; border-radius:50%;
+  background:rgba(255,140,0,0.12);
+  border:1px solid rgba(255,140,0,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; color:var(--orange);
+  flex-shrink:0; margin-top:1px;
+}
+.step-content { flex:1; }
+.step-title { font-size:14px; font-weight:600; color:white; margin-bottom:4px; }
+.step-desc { font-size:13px; color:rgba(255,200,160,0.7); line-height:1.6; }
+
+/* ═══ CODE BLOCK ═══ */
+code, .mono {
+  font-family:'Courier New', monospace;
+  background:rgba(255,140,0,0.08);
+  border:1px solid rgba(255,140,0,0.2);
+  border-radius:5px;
+  padding:2px 8px;
+  font-size:12px; color:#ffb347;
+}
+.code-block {
+  background:rgba(0,0,0,0.5);
+  border:1px solid rgba(255,140,0,0.2);
+  border-radius:10px;
+  padding:18px 20px;
+  font-family:'Courier New', monospace;
+  font-size:12px; line-height:1.8;
+  color:#ffb347;
+  overflow-x:auto;
+  margin:10px 0;
+}
+.code-block .cmt { color:rgba(255,140,0,0.4); }
+
+/* ═══ GRID ═══ */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+@media(max-width:800px) { .grid-2,.grid-3 { grid-template-columns:1fr; } }
+
+/* ═══ BADGES ═══ */
+.badge {
+  display:inline-flex; align-items:center;
+  border-radius:20px; padding:4px 12px;
+  font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+}
+.badge-orange { background:rgba(255,140,0,0.15); color:var(--orange); border:1px solid rgba(255,140,0,0.3); }
+.badge-red    { background:rgba(192,57,43,0.15);  color:#e74c3c;       border:1px solid rgba(192,57,43,0.3); }
+.badge-green  { background:rgba(39,174,96,0.15);  color:#2ecc71;       border:1px solid rgba(39,174,96,0.3); }
+.badge-blue   { background:rgba(52,152,219,0.15); color:#5dade2;       border:1px solid rgba(52,152,219,0.3); }
+
+/* ═══ WARN / TIP ═══ */
+.tip, .warn, .info {
+  display:flex; gap:12px; align-items:flex-start;
+  border-radius:10px; padding:14px 18px; margin:14px 0;
+  font-size:13px; line-height:1.6;
+}
+.tip  { background:rgba(39,174,96,0.08);  border:1px solid rgba(39,174,96,0.25);  color:#a8ddbf; }
+.warn { background:rgba(231,76,60,0.08);  border:1px solid rgba(231,76,60,0.25);  color:#f1948a; }
+.info { background:rgba(52,152,219,0.08); border:1px solid rgba(52,152,219,0.25); color:#a9cce3; }
+.tip-icon { font-size:18px; flex-shrink:0; }
+
+/* ═══ TABLE ═══ */
+table { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; }
+th {
+  background:rgba(255,140,0,0.1); color:var(--orange);
+  font-size:10px; letter-spacing:2px; text-transform:uppercase; font-weight:700;
+  padding:10px 14px; border-bottom:1px solid rgba(255,140,0,0.2); text-align:left;
+}
+td {
+  padding:10px 14px; border-bottom:1px solid rgba(255,140,0,0.07);
+  color:rgba(255,200,160,0.8);
+}
+tr:last-child td { border-bottom:none; }
+
+/* ═══ SCENE DIAGRAM ═══ */
+.scene-flow {
+  display:flex; gap:0; align-items:stretch; flex-wrap:wrap;
+  border-radius:12px; overflow:hidden;
+  border:1px solid var(--border);
+}
+.scene-block {
+  flex:1; min-width:100px;
+  padding:16px 12px; text-align:center;
+  background:rgba(20,7,0,0.8);
+  border-right:1px solid var(--border);
+  cursor:default;
+  transition:background 0.2s;
+}
+.scene-block:last-child { border-right:none; }
+.scene-block:hover { background:rgba(255,140,0,0.08); }
+.scene-block .sb-num {
+  font-size:18px; font-weight:900; color:var(--orange); display:block; margin-bottom:4px;
+}
+.scene-block .sb-name { font-size:10px; font-weight:700; color:white; text-transform:uppercase; letter-spacing:1px; display:block; }
+.scene-block .sb-key  { font-size:9px; color:var(--muted); margin-top:4px; display:block; }
+.scene-arrow { font-size:18px; color:rgba(255,140,0,0.3); align-self:center; padding:0 4px; }
+
+/* ═══ CHECKLIST ═══ */
+.checklist { list-style:none; }
+.checklist li {
+  display:flex; gap:12px; align-items:flex-start;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,140,0,0.06);
+  font-size:13px; color:rgba(255,210,170,0.8);
+  line-height:1.5;
+}
+.checklist li:last-child { border-bottom:none; }
+.check-box {
+  width:20px; height:20px; min-width:20px;
+  border:1px solid rgba(255,140,0,0.35);
+  border-radius:5px; margin-top:1px;
+  background:rgba(255,140,0,0.05);
+}
+
+/* ═══ HOTKEY TABLE ═══ */
+.hotkeys { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px; }
+.hk {
+  background:rgba(20,8,0,0.6);
+  border:1px solid var(--border);
+  border-radius:8px; padding:12px 14px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.hk-name { font-size:12px; color:rgba(255,210,170,0.8); }
+.hk-key  { font-family:'Courier New'; font-size:11px; color:var(--orange);
+           background:rgba(255,140,0,0.1); border:1px solid rgba(255,140,0,0.25);
+           border-radius:4px; padding:3px 8px; }
+
+/* ═══ BARS ═══ */
+.bar-top, .bar-bottom {
+  position:fixed; left:0; right:0; height:3px; z-index:200;
+  background:linear-gradient(90deg, transparent, #ff8c00 30%, #ffb347 50%, #ff8c00 70%, transparent);
+}
+.bar-top { top:0; } .bar-bottom { bottom:0; }
+</style>
+</head>
+<body>
+
+<div class="bar-top"></div>
+<div class="bar-bottom"></div>
+
+<!-- ══════════════════════════════════════════ SIDEBAR ══ -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="dot">✝</div>
+      <div>
+        <div class="title">ICC Bordeaux</div>
+        <div class="sub">Prière du Midi</div>
+      </div>
+    </div>
+    <span class="sidebar-badge">Tutoriel OBS</span>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Démarrage</div>
+    <a href="#setup" class="nav-item"><span class="num">1</span>Installation OBS</a>
+    <a href="#profile" class="nav-item"><span class="num">2</span>Profil &amp; scènes ICC</a>
+    <a href="#camera" class="nav-item"><span class="num">3</span>Caméra &amp; fond personnalisé</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Multi-streaming</div>
+    <a href="#multistream" class="nav-item"><span class="num">4</span>YouTube + Twitch + Zoom</a>
+    <a href="#youtube" class="nav-item"><span class="num">5</span>Configuration YouTube</a>
+    <a href="#twitch" class="nav-item"><span class="num">6</span>Configuration Twitch</a>
+    <a href="#zoom" class="nav-item"><span class="num">7</span>Intégration Zoom</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Pendant le live</div>
+    <a href="#scenes" class="nav-item"><span class="num">8</span>Flux des scènes</a>
+    <a href="#versets" class="nav-item"><span class="num">9</span>Afficher les versets</a>
+    <a href="#pause" class="nav-item"><span class="num">10</span>Gérer la pause</a>
+    <a href="#launch" class="nav-item"><span class="num">11</span>Lancer le stream</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Référence</div>
+    <a href="#hotkeys" class="nav-item"><span class="num">⌘</span>Raccourcis clavier</a>
+    <a href="#checklist" class="nav-item"><span class="num">✓</span>Checklist pré-live</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════ MAIN ══ -->
+<main class="main">
+
+  <div class="hero">
+    <div class="hero-title">Tutoriel OBS Complet</div>
+    <div class="hero-sub">Impact Centre Chrétien · Bordeaux-Ville · Prière du Midi</div>
+    <div class="hero-desc">
+      Guide pas à pas pour diffuser simultanément sur YouTube, Twitch et Zoom,
+      gérer la caméra avec fond personnalisé, afficher les versets en direct
+      et piloter toutes les scènes de la Prière du Midi.
+    </div>
+  </div>
+
+  <!-- ══════════ 1. INSTALLATION ══ -->
+  <section class="section" id="setup">
+    <div class="section-title">
+      <div class="section-num">1</div>
+      <div>
+        <h2>Installation OBS Studio</h2>
+        <p>Logiciels requis pour le kit complet</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">OBS Studio</div>
+        <ul class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-content">
+            <div class="step-title">Télécharger OBS Studio</div>
+            <div class="step-desc">Rendez-vous sur <code>obsproject.com</code> → Télécharger v30+ (macOS / Windows)</div>
+          </div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-content">
+            <div class="step-title">Plugin Multi-stream (obligatoire)</div>
+            <div class="step-desc">Installer <code>obs-multi-rtmp</code> (macOS/Win) pour diffuser sur plusieurs plateformes simultanément → <code>github.com/sorayuki/obs-multi-rtmp</code></div>
+          </div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-content">
+            <div class="step-title">Virtual Camera activée</div>
+            <div class="step-desc">Dans OBS → menu <strong>Outils</strong> → <strong>Démarre la caméra virtuelle</strong>. Requis pour Zoom.</div>
+          </div></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Kit ICC Prayer</div>
+        <ul class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-content">
+            <div class="step-title">Node.js &amp; npm</div>
+            <div class="step-desc">Télécharger <code>nodejs.org</code> (v18+). Requis pour le serveur de points de prière + Claude IA.</div>
+          </div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-content">
+            <div class="step-title">Lancer le serveur ICC</div>
+            <div class="step-desc">Ouvrir un terminal → <code>cd ~/projects/icc-prayer-kit</code> → <code>./start.sh</code> (Mac) ou <code>start.bat</code> (Win)</div>
+          </div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-content">
+            <div class="step-title">Clé API Anthropic</div>
+            <div class="step-desc">Créer un fichier <code>.env</code> dans le dossier du serveur avec <code>ANTHROPIC_API_KEY=sk-ant-…</code></div>
+          </div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. PROFIL OBS ══ -->
+  <section class="section" id="profile">
+    <div class="section-title">
+      <div class="section-num">2</div>
+      <div>
+        <h2>Profil &amp; collection de scènes ICC</h2>
+        <p>Charger la configuration pré-faite</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Charger le profil ICC automatiquement</div>
+      <div class="info"><span class="tip-icon">ℹ️</span>
+        Les fichiers de profil et de scènes ICC sont déjà installés dans OBS Studio (dossier Application Support). Au premier lancement d'OBS, ils apparaissent automatiquement dans les menus.
+      </div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Sélectionner le profil</div>
+          <div class="step-desc">OBS → menu <strong>Profil</strong> → <strong>ICC – Prière du Midi</strong><br>
+          Paramètres chargés : 1920×1080 / 30fps / x264 CBR 6000 kbps / YouTube RTMPS</div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Sélectionner la collection de scènes</div>
+          <div class="step-desc">OBS → menu <strong>Collection de scènes</strong> → <strong>ICC – Prière du Midi</strong><br>
+          8 scènes pré-configurées avec tous les overlays chargés</div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Vérifier les Browser Sources</div>
+          <div class="step-desc">Chaque scène contient des sources navigateur qui se connectent à <code>localhost:3000</code>. Assurez-vous que le serveur ICC tourne avant d'ouvrir OBS.</div>
+        </div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Structure des 8 scènes</div>
+      <div class="scene-flow">
+        <div class="scene-block"><span class="sb-num">1</span><span class="sb-name">Avant Live</span><span class="sb-key">Attente</span></div>
+        <div class="scene-block"><span class="sb-num">2</span><span class="sb-name">En Direct</span><span class="sb-key">Cam + Overlay</span></div>
+        <div class="scene-block"><span class="sb-num">3</span><span class="sb-name">Points Prière</span><span class="sb-key">Live dynamic</span></div>
+        <div class="scene-block"><span class="sb-num">4</span><span class="sb-name">Verset</span><span class="sb-key">Plein écran</span></div>
+        <div class="scene-block"><span class="sb-num">5</span><span class="sb-name">Claude IA</span><span class="sb-key">IA + Cam</span></div>
+        <div class="scene-block"><span class="sb-num">6</span><span class="sb-name">CTA WA</span><span class="sb-key">Abonnement</span></div>
+        <div class="scene-block"><span class="sb-num">7</span><span class="sb-name">Pause</span><span class="sb-key">Musique</span></div>
+        <div class="scene-block"><span class="sb-num">8</span><span class="sb-name">Fin</span><span class="sb-key">Outro</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. CAMÉRA ══ -->
+  <section class="section" id="camera">
+    <div class="section-title">
+      <div class="section-num">3</div>
+      <div>
+        <h2>Caméra &amp; fond personnalisé</h2>
+        <p>Afficher votre image avec un fond ICC sur mesure</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Option A — Fond vert (Chroma Key)</div>
+        <ul class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-content">
+            <div class="step-title">Ajouter la source Caméra</div>
+            <div class="step-desc">Dans la scène → <strong>+</strong> → <strong>Capture Vidéo</strong> → sélectionner votre webcam</div>
+          </div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-content">
+            <div class="step-title">Ajouter le filtre Chroma Key</div>
+            <div class="step-desc">Clic droit sur la source caméra → <strong>Filtres</strong> → <strong>+</strong> → <strong>Chroma Key</strong><br>
+            Type : Vert · Seuil : 80 · Douceur : 50 · Spill Reduction : 100</div>
+          </div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-content">
+            <div class="step-title">Placer le fond ICC derrière</div>
+            <div class="step-desc">Ajouter une source <strong>Image</strong> → sélectionner <code>assets/backgrounds/bg_warm_sun.png</code> ou utiliser <code>08_verse_display_bg.html</code> pour un fond animé</div>
+          </div></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Option B — Fond virtuel (sans écran vert)</div>
+        <ul class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-content">
+            <div class="step-title">Installer OBS Virtual Background</div>
+            <div class="step-desc">Plugin <code>obs-backgroundremoval</code> → GitHub → installer le .pkg / .exe → redémarrer OBS</div>
+          </div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-content">
+            <div class="step-title">Ajouter le filtre</div>
+            <div class="step-desc">Source Caméra → Filtres → <strong>Background Removal</strong> → choisir l'image de fond ICC</div>
+          </div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-content">
+            <div class="step-title">Régler la qualité IA</div>
+            <div class="step-desc">Modèle <code>pphumanseg</code> pour la précision · Threshold 0.5 · GPU si disponible</div>
+          </div></li>
+        </ul>
+        <div class="warn"><span class="tip-icon">⚠️</span>
+          Sans écran vert, les contours seront moins nets. Pour une meilleure qualité, préférez un fond uni de couleur contrastante.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Cadre Webcam ICC (overlay 07)</div>
+      <div class="step-desc" style="font-size:13px;color:rgba(255,200,160,0.8);line-height:1.7;margin-bottom:12px;">
+        Le fichier <code>07_webcam_frame.html</code> est un calque transparent qui ajoute un cadre orange ICC autour de votre webcam. Il est déjà pré-configuré dans les scènes. Pour personnaliser la taille de la webcam :
+      </div>
+      <div class="code-block">
+<span class="cmt">/* Dans la scène "2 · EN DIRECT" */</span>
+Source "Caméra" : Clic droit → Transformer → Modifier
+
+Taille recommandée   : 640 × 360 px
+Position bas-gauche  : X=40 Y=680
+Ratio d'aspect       : 16:9 (verrouillé)
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. MULTI-STREAM ══ -->
+  <section class="section" id="multistream">
+    <div class="section-title">
+      <div class="section-num">4</div>
+      <div>
+        <h2>Multi-streaming simultané</h2>
+        <p>YouTube + Twitch + Zoom en même temps</p>
+      </div>
+    </div>
+
+    <div class="info"><span class="tip-icon">📡</span>
+      <div>
+        <strong>Architecture :</strong> OBS diffuse vers YouTube et Twitch via RTMP/RTMPS avec le plugin <code>obs-multi-rtmp</code>. Pour Zoom, OBS Active sa Caméra Virtuelle → Zoom la capte comme source vidéo. Les 3 plateformes reçoivent le même flux en simultané.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Schéma de diffusion</div>
+      <table>
+        <tr>
+          <th>Plateforme</th>
+          <th>Méthode</th>
+          <th>Qualité</th>
+          <th>Latence</th>
+        </tr>
+        <tr>
+          <td><span class="badge badge-red">YouTube</span></td>
+          <td>RTMPS principal (profil OBS)</td>
+          <td>1080p 30fps · 6000 kbps</td>
+          <td>~15–30s</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">Twitch</span></td>
+          <td>obs-multi-rtmp (plugin)</td>
+          <td>1080p 30fps · 4500 kbps</td>
+          <td>~5–10s</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">Zoom</span></td>
+          <td>Caméra Virtuelle OBS</td>
+          <td>720p 30fps (auto Zoom)</td>
+          <td>~1–2s</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. YOUTUBE ══ -->
+  <section class="section" id="youtube">
+    <div class="section-title">
+      <div class="section-num">5</div>
+      <div>
+        <h2>Configuration YouTube Live</h2>
+        <p>Diffusion principale RTMPS</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Récupérer la clé de stream</div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">YouTube Studio → En direct</div>
+          <div class="step-desc">Aller sur <code>studio.youtube.com</code> → <strong>Créer</strong> → <strong>Commencer à diffuser</strong></div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Configurer l'événement</div>
+          <div class="step-desc">Titre : "Prière du Midi · [Date]" · Visibilité : Public ou Non répertorié · Latence : Normale</div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Copier la clé de stream</div>
+          <div class="step-desc">Onglet <strong>Paramètres du flux</strong> → section <strong>Clé de diffusion</strong> → Copier</div>
+        </div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Paramètres OBS pour YouTube</div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">OBS → Paramètres → Flux</div>
+          <div class="step-desc">Service : <strong>YouTube – RTMPS</strong> · Serveur : <code>rtmps://a.rtmps.youtube.com:443/live2</code></div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Coller la clé de stream</div>
+          <div class="step-desc">Champ "Clé de diffusion" → coller la clé YouTube copiée à l'étape précédente</div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Paramètres de sortie</div>
+          <div class="step-desc">Mode de sortie : Avancé · Encodeur : x264 · Débit : 6000 kbps · Profil : High · Keyframe : 2s</div>
+        </div></li>
+      </ul>
+      <div class="tip"><span class="tip-icon">💡</span>
+        Le profil OBS ICC est déjà configuré avec le bon serveur YouTube. Il suffit de coller votre clé de stream avant chaque live.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. TWITCH ══ -->
+  <section class="section" id="twitch">
+    <div class="section-title">
+      <div class="section-num">6</div>
+      <div>
+        <h2>Configuration Twitch</h2>
+        <p>Via le plugin obs-multi-rtmp</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Installer obs-multi-rtmp</div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Télécharger le plugin</div>
+          <div class="step-desc">GitHub : <code>github.com/sorayuki/obs-multi-rtmp</code> → Releases → télécharger la version macOS ou Windows</div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Installer</div>
+          <div class="step-desc"><strong>macOS :</strong> copier dans <code>~/Library/Application Support/obs-studio/plugins/</code><br>
+          <strong>Windows :</strong> lancer le .exe installeur</div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Redémarrer OBS</div>
+          <div class="step-desc">OBS → menu <strong>Outils</strong> → <strong>Multi-RTMP Output</strong> doit apparaître</div>
+        </div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Ajouter Twitch dans Multi-RTMP</div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Récupérer la clé Twitch</div>
+          <div class="step-desc">Twitch Dashboard → <code>dashboard.twitch.tv</code> → <strong>Paramètres</strong> → <strong>Flux</strong> → Clé de diffusion primaire</div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Configurer Multi-RTMP</div>
+          <div class="step-desc">OBS → Outils → Multi-RTMP Output → <strong>Ajouter</strong><br>
+          URL : <code>rtmp://live.twitch.tv/app/</code> + votre clé Twitch<br>
+          Encodeur : Même que principal · Débit : 4500 kbps max (limite Twitch)</div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Lancer la sortie Twitch</div>
+          <div class="step-desc">Avant de démarrer le stream principal → cliquer <strong>Start</strong> dans Multi-RTMP Output</div>
+        </div></li>
+      </ul>
+      <div class="warn"><span class="tip-icon">⚠️</span>
+        Twitch limite les non-affiliés à 720p. Si votre chaîne n'est pas affiliée, réduire le débit à 3500 kbps et la résolution dans les paramètres du plugin.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. ZOOM ══ -->
+  <section class="section" id="zoom">
+    <div class="section-title">
+      <div class="section-num">7</div>
+      <div>
+        <h2>Intégration Zoom</h2>
+        <p>OBS comme caméra et micro virtuels</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Activer la Caméra Virtuelle OBS</div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Dans OBS → Démarrer la Caméra Virtuelle</div>
+          <div class="step-desc">Menu <strong>Outils</strong> → <strong>Démarre la caméra virtuelle</strong> OU bouton <strong>Démarrer la Caméra Virtuelle</strong> dans la barre de contrôle</div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Dans Zoom → Choisir la caméra OBS</div>
+          <div class="step-desc">Réunion Zoom → <strong>⌄</strong> à côté du bouton Caméra → sélectionner <strong>OBS Virtual Camera</strong></div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Audio Zoom (optionnel)</div>
+          <div class="step-desc">Pour le son : installer <strong>BlackHole</strong> (macOS) ou <strong>VB-Cable</strong> (Windows) comme routage audio virtuel.<br>
+          OBS → Monitoring → sortie vers BlackHole → Zoom utilise BlackHole comme micro</div>
+        </div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Partage d'écran dans Zoom (alternative)</div>
+      <div class="step-desc" style="font-size:13px;color:rgba(255,200,160,0.8);line-height:1.7;margin-bottom:12px;">
+        Si la Caméra Virtuelle ne fonctionne pas, utilisez la fenêtre de prévisualisation OBS en partage d'écran Zoom :
+      </div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Redimensionner la fenêtre OBS</div>
+          <div class="step-desc">Mettre la prévisualisation OBS en mode plein écran (<code>F11</code>) sur un second moniteur</div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Partage d'écran Zoom</div>
+          <div class="step-desc">Zoom → Partager → Sélectionner le moniteur avec OBS · Cocher <strong>Optimiser pour la vidéo</strong></div>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. SCÈNES ══ -->
+  <section class="section" id="scenes">
+    <div class="section-title">
+      <div class="section-num">8</div>
+      <div>
+        <h2>Flux des scènes pendant la prière</h2>
+        <p>Ordre typique d'une session Prière du Midi</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Chronologie recommandée</div>
+      <table>
+        <tr>
+          <th>Scène</th>
+          <th>Moment</th>
+          <th>Durée</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td><span class="badge badge-orange">1 · Avant Live</span></td>
+          <td>Avant le direct · arrivée spectateurs</td>
+          <td>5–10 min</td>
+          <td>Stream lancé, en attente</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-green">2 · En Direct</span></td>
+          <td>Introduction · prédication</td>
+          <td>Variable</td>
+          <td>Caméra + overlay logo + live badge</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-green">3 · Points Prière</span></td>
+          <td>Annonce des points · intercession</td>
+          <td>Variable</td>
+          <td>Cliquer sur chaque point dans le dashboard</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-orange">4 · Verset</span></td>
+          <td>Proclamation d'un verset</td>
+          <td>1–3 min</td>
+          <td>Remplir les slots URL ou éditer le HTML</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">5 · Claude IA</span></td>
+          <td>Méditation assistée IA</td>
+          <td>2–5 min</td>
+          <td>Poser une question via le dashboard</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-orange">6 · CTA WhatsApp</span></td>
+          <td>Invitation à rejoindre</td>
+          <td>30–60s</td>
+          <td>Afficher le lien WhatsApp</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">7 · Pause</span></td>
+          <td>Pause musicale · louange</td>
+          <td>5–15 min</td>
+          <td>Musique seule · compte à rebours automatique</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-red">8 · Fin</span></td>
+          <td>Clôture</td>
+          <td>1–2 min</td>
+          <td>Outro · arrêter le stream</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Calques Browser Source dans chaque scène</div>
+      <div class="step-desc" style="font-size:13px;color:rgba(255,200,160,0.8);line-height:1.7;margin-bottom:16px;">
+        Chaque scène est composée de plusieurs couches empilées (comme Photoshop). Chaque Browser Source est un fichier HTML transparent, superposé dans l'ordre de la liste de sources.
+      </div>
+      <div class="code-block">
+<span class="cmt">─── Scène "2 · EN DIRECT" (exemple) ──────────────────────</span>
+  ▲ [6] Browser Source  →  02_main_overlay.html    (logo + horloge)
+  ▲ [5] Browser Source  →  03_lower_third.html     (thème du jour)
+  ▲ [4] Browser Source  →  Claude IA               (localhost:3000)
+  ▲ [3] Browser Source  →  Cadre Webcam            (07_webcam_frame)
+  ▲ [2] Capture Vidéo   →  Webcam (Chroma Key)
+  ▲ [1] Image / Browser →  Fond personnalisé ICC
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. VERSETS ══ -->
+  <section class="section" id="versets">
+    <div class="section-title">
+      <div class="section-num">9</div>
+      <div>
+        <h2>Afficher les versets bibliques</h2>
+        <p>Template URL + FreeShow + Bible Plugin</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Méthode 1 — Template URL (rapide)</div>
+        <ul class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-content">
+            <div class="step-title">Ouvrir la scène Verset</div>
+            <div class="step-desc">Basculer sur <strong>Scène 4 · VERSET</strong> dans OBS</div>
+          </div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-content">
+            <div class="step-title">Modifier l'URL de la source</div>
+            <div class="step-desc">Clic droit sur la source <strong>08 Verset Template</strong> → <strong>Propriétés</strong> → modifier l'URL :<br>
+            <code>file:///…/08_verset_template/08_verse_template.html?version=LSG&amp;ref=Jean+3:16&amp;verse=Car+Dieu…&amp;pill=Jean+3+%3A+16</code></div>
+          </div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-content">
+            <div class="step-title">Actualiser la source</div>
+            <div class="step-desc">Clic droit → <strong>Actualiser</strong> ou <code>Ctrl+R</code> dans les propriétés</div>
+          </div></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Méthode 2 — Bible Plugin (dynamique)</div>
+        <ul class="steps">
+          <li class="step"><div class="step-num">1</div><div class="step-content">
+            <div class="step-title">Source navigateur Bible Plugin</div>
+            <div class="step-desc">L'URL <code>firstfruitsstudio.com/obs-bible/browser/</code> est déjà configurée dans les scènes</div>
+          </div></li>
+          <li class="step"><div class="step-num">2</div><div class="step-content">
+            <div class="step-title">Dashboard de contrôle</div>
+            <div class="step-desc">Accéder au dashboard <code>firstfruitsstudio.com/obs-bible/dock/</code> depuis votre navigateur pour choisir les versets en temps réel</div>
+          </div></li>
+          <li class="step"><div class="step-num">3</div><div class="step-content">
+            <div class="step-title">Le verset apparaît automatiquement</div>
+            <div class="step-desc">La source OBS se met à jour dès que vous sélectionnez un verset dans le dashboard</div>
+          </div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Méthode 3 — FreeShow (présentation complète)</div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Installer FreeShow</div>
+          <div class="step-desc"><code>freeshow.app</code> → Télécharger → Installer. Activer NDI (Outils → NDI Output)</div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Ajouter la source NDI dans OBS</div>
+          <div class="step-desc">OBS → <strong>+</strong> → <strong>Source NDI</strong> (plugin OBS NDI requis) → Sélectionner "FreeShow"</div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Piloter depuis FreeShow</div>
+          <div class="step-desc">Afficher les paroles, versets, slides depuis FreeShow → OBS capture l'output NDI en temps réel</div>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. PAUSE ══ -->
+  <section class="section" id="pause">
+    <div class="section-title">
+      <div class="section-num">10</div>
+      <div>
+        <h2>Gérer la pause musicale</h2>
+        <p>Afficher un écran de pause avec compte à rebours</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Basculer en Pause</div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Activer la Scène 7 · PAUSE</div>
+          <div class="step-desc">Cliquer sur <strong>7 · PAUSE</strong> dans la liste des scènes OBS (ou raccourci clavier configuré)</div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Lancer la musique</div>
+          <div class="step-desc">Utiliser une source <strong>Lecture Multimédia</strong> dans la scène Pause, ou brancher une playlist externe via entrée audio</div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Retour en direct</div>
+          <div class="step-desc">Basculer sur <strong>2 · EN DIRECT</strong> ou <strong>3 · POINTS DE PRIÈRE</strong> pour reprendre</div>
+        </div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Sources audio pendant la pause</div>
+      <table>
+        <tr><th>Source</th><th>Configuration recommandée</th></tr>
+        <tr><td>Microphone</td><td>Couper le micro (Mute) pendant la pause musicale</td></tr>
+        <tr><td>Musique</td><td>Source Lecture Multimédia → Volume 80% · Loop activé</td></tr>
+        <tr><td>Mix audio</td><td>Bureau d'entrée : 0% · Musique : 100% · Micro : Mute</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════ 11. LANCEMENT ══ -->
+  <section class="section" id="launch">
+    <div class="section-title">
+      <div class="section-num">11</div>
+      <div>
+        <h2>Lancer le stream en direct</h2>
+        <p>Procédure de démarrage complète</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Ordre de démarrage</div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Démarrer le serveur ICC</div>
+          <div class="step-desc">Terminal → <code>cd ~/projects/icc-prayer-kit && ./start.sh</code><br>
+          Attendre le message <code>Server running on port 3000</code></div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Ouvrir OBS avec le bon profil</div>
+          <div class="step-desc">OBS → Profil : <strong>ICC – Prière du Midi</strong> · Collection : <strong>ICC – Prière du Midi</strong></div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Saisir les données du live</div>
+          <div class="step-desc">Dashboard <code>localhost:3000</code> → remplir : Titre · Orateur · Thème · 5 Points de prière → <strong>Sauvegarder</strong></div>
+        </div></li>
+        <li class="step"><div class="step-num">4</div><div class="step-content">
+          <div class="step-title">Activer la Caméra Virtuelle</div>
+          <div class="step-desc">OBS → Outils → <strong>Démarre la caméra virtuelle</strong> (requis pour Zoom)</div>
+        </div></li>
+        <li class="step"><div class="step-num">5</div><div class="step-content">
+          <div class="step-title">Démarrer Multi-RTMP (Twitch)</div>
+          <div class="step-desc">OBS → Outils → Multi-RTMP Output → <strong>Start</strong> pour Twitch</div>
+        </div></li>
+        <li class="step"><div class="step-num">6</div><div class="step-content">
+          <div class="step-title">Activer la scène d'attente</div>
+          <div class="step-desc">Cliquer sur <strong>1 · AVANT</strong> pour passer en écran d'attente avant d'aller en direct</div>
+        </div></li>
+        <li class="step"><div class="step-num">7</div><div class="step-content">
+          <div class="step-title">Lancer le stream YouTube</div>
+          <div class="step-desc">OBS → bouton <strong>Lancer le streaming</strong> · Vérifier l'indicateur vert en bas à droite</div>
+        </div></li>
+        <li class="step"><div class="step-num">8</div><div class="step-content">
+          <div class="step-title">Ouvrir Zoom (si besoin)</div>
+          <div class="step-desc">Zoom → Démarrer une réunion → Sélectionner <strong>OBS Virtual Camera</strong> comme caméra</div>
+        </div></li>
+        <li class="step"><div class="step-num">9</div><div class="step-content">
+          <div class="step-title">Passer en Scène 2 · EN DIRECT</div>
+          <div class="step-desc">Quand vous êtes prêt à commencer → cliquer sur la scène <strong>2 · EN DIRECT</strong></div>
+        </div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Arrêter le stream</div>
+      <ul class="steps">
+        <li class="step"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Scène 8 · FIN</div>
+          <div class="step-desc">Afficher l'écran outro pendant 1–2 minutes · remercier les spectateurs</div>
+        </div></li>
+        <li class="step"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">Arrêter le streaming</div>
+          <div class="step-desc">OBS → <strong>Arrêter le streaming</strong> · Arrêter Multi-RTMP · Arrêter la Caméra Virtuelle</div>
+        </div></li>
+        <li class="step"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">Arrêter le serveur ICC</div>
+          <div class="step-desc">Terminal → <code>Ctrl+C</code> dans la fenêtre du serveur</div>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ RACCOURCIS ══ -->
+  <section class="section" id="hotkeys">
+    <div class="section-title">
+      <div class="section-num" style="font-size:20px;">⌘</div>
+      <div>
+        <h2>Raccourcis clavier recommandés</h2>
+        <p>Configurer dans OBS → Paramètres → Raccourcis</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Scènes — à configurer dans OBS</div>
+      <div class="hotkeys">
+        <div class="hk"><span class="hk-name">Scène 1 · Avant</span><span class="hk-key">F1</span></div>
+        <div class="hk"><span class="hk-name">Scène 2 · En Direct</span><span class="hk-key">F2</span></div>
+        <div class="hk"><span class="hk-name">Scène 3 · Points Prière</span><span class="hk-key">F3</span></div>
+        <div class="hk"><span class="hk-name">Scène 4 · Verset</span><span class="hk-key">F4</span></div>
+        <div class="hk"><span class="hk-name">Scène 5 · Claude IA</span><span class="hk-key">F5</span></div>
+        <div class="hk"><span class="hk-name">Scène 7 · Pause</span><span class="hk-key">F7</span></div>
+        <div class="hk"><span class="hk-name">Scène 8 · Fin</span><span class="hk-key">F8</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Raccourcis OBS natifs (par défaut)</div>
+      <div class="hotkeys">
+        <div class="hk"><span class="hk-name">Lancer / Arrêter stream</span><span class="hk-key">—</span></div>
+        <div class="hk"><span class="hk-name">Mute Micro</span><span class="hk-key">—</span></div>
+        <div class="hk"><span class="hk-name">Caméra Virtuelle</span><span class="hk-key">—</span></div>
+        <div class="hk"><span class="hk-name">Preview plein écran</span><span class="hk-key">⌘F</span></div>
+      </div>
+      <div class="tip" style="margin-top:14px;"><span class="tip-icon">💡</span>
+        Configurer des raccourcis pour les scènes : OBS → Paramètres → Raccourcis → section "Scènes" → affecter F1–F8
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CHECKLIST ══ -->
+  <section class="section" id="checklist">
+    <div class="section-title">
+      <div class="section-num" style="font-size:20px;">✓</div>
+      <div>
+        <h2>Checklist pré-live</h2>
+        <p>À vérifier avant chaque session Prière du Midi</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Technique</div>
+        <ul class="checklist">
+          <li><div class="check-box"></div>Serveur ICC démarré sur port 3000</li>
+          <li><div class="check-box"></div>Connexion internet stable (≥ 10 Mbps upload)</li>
+          <li><div class="check-box"></div>OBS profil ICC chargé</li>
+          <li><div class="check-box"></div>Browser Sources — actualiser toutes (Ctrl+R)</li>
+          <li><div class="check-box"></div>Caméra visible et correctement cadrée</li>
+          <li><div class="check-box"></div>Fond personnalisé actif (chroma key ou virtuel)</li>
+          <li><div class="check-box"></div>Niveau audio micro vérifié (pas de saturation)</li>
+          <li><div class="check-box"></div>Multi-RTMP plugin configuré (clé Twitch)</li>
+          <li><div class="check-box"></div>Clé de stream YouTube mise à jour</li>
+          <li><div class="check-box"></div>Caméra Virtuelle activée (si Zoom prévu)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Contenu</div>
+        <ul class="checklist">
+          <li><div class="check-box"></div>Dashboard : titre du live rempli</li>
+          <li><div class="check-box"></div>Dashboard : nom de l'orateur rempli</li>
+          <li><div class="check-box"></div>Dashboard : thème de la prière rempli</li>
+          <li><div class="check-box"></div>5 points de prière saisis et sauvegardés</li>
+          <li><div class="check-box"></div>Verset du jour préparé (référence + texte)</li>
+          <li><div class="check-box"></div>URL du template verset testée dans navigateur</li>
+          <li><div class="check-box"></div>Musique de pause prête (fichier ou playlist)</li>
+          <li><div class="check-box"></div>Date/heure du live YouTube créée sur Studio</li>
+          <li><div class="check-box"></div>Test de 30 secondes en enregistrement local</li>
+          <li><div class="check-box"></div>Équipe de prière informée du lancement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Problèmes fréquents</div>
+      <table>
+        <tr><th>Problème</th><th>Solution</th></tr>
+        <tr>
+          <td>Browser Source vide / blanc</td>
+          <td>Clic droit → Actualiser · Vérifier que le serveur ICC tourne sur port 3000</td>
+        </tr>
+        <tr>
+          <td>Caméra non reconnue</td>
+          <td>Propriétés de la source → choisir manuellement la caméra dans la liste déroulante</td>
+        </tr>
+        <tr>
+          <td>Multi-RTMP ne démarre pas</td>
+          <td>Vérifier que la clé Twitch est correcte · Redémarrer OBS · Tester avec obs-websocket-check</td>
+        </tr>
+        <tr>
+          <td>Zoom ne voit pas OBS</td>
+          <td>Caméra Virtuelle doit être démarrée AVANT d'ouvrir Zoom · Redémarrer Zoom si déjà ouvert</td>
+        </tr>
+        <tr>
+          <td>EADDRINUSE (port 3000)</td>
+          <td>Terminal : <code>lsof -ti:3000 | xargs kill -9</code> puis relancer le serveur</td>
+        </tr>
+        <tr>
+          <td>Points de prière ne s'affichent pas</td>
+          <td>Dashboard → sauvegarder à nouveau · Actualiser la Browser Source "Points de Prière"</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Sidebar active navigation
+const sections = document.querySelectorAll('.section');
+const navItems = document.querySelectorAll('.nav-item');
+
+function updateActive() {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY + 100 >= s.offsetTop) current = s.id;
+  });
+  navItems.forEach(item => {
+    item.classList.toggle('active', item.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateActive, { passive: true });
+updateActive();
+</script>
+</body>
+</html>

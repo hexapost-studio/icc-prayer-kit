@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ICC – Verset Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:1920px; height:1080px; overflow:hidden;
+  font-family:'Montserrat', sans-serif;
+  background:#100600;
+}
+
+/* ── FOND ── */
+.bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 1000px 600px at 50% 50%, rgba(255,100,0,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 500px 400px at 10% 20%, rgba(255,80,0,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 400px at 90% 80%, rgba(200,60,0,0.06) 0%, transparent 60%),
+    linear-gradient(160deg, #1e0800 0%, #100600 50%, #080300 100%);
+}
+.light-line {
+  position:absolute; top:50%; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,150,50,0.15) 30%, rgba(255,180,80,0.3) 50%, rgba(255,150,50,0.15) 70%, transparent);
+  transform:translateY(-1px);
+}
+.bar-top, .bar-bottom {
+  position:absolute; left:0; right:0; height:5px;
+  background:linear-gradient(90deg, transparent, #ff8c00 30%, #ffb347 50%, #ff8c00 70%, transparent);
+}
+.bar-top { top:0; } .bar-bottom { bottom:0; }
+
+/* ── TOP BAR ── */
+.top-bar {
+  position:absolute; top:0; left:0; right:0; height:80px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 60px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+}
+.icc-logo { display:flex; align-items:center; gap:12px; }
+.icc-icon { width:40px; height:40px; border:1px solid rgba(255,255,255,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.icc-icon svg { width:22px; height:22px; }
+.icc-t1 { font-size:10px; font-weight:400; letter-spacing:2px; color:rgba(255,255,255,0.5); text-transform:uppercase; }
+.icc-t2 { font-size:12px; font-weight:700; letter-spacing:2px; color:#fff; text-transform:uppercase; }
+
+/* ── BADGE RÉFÉRENCE (haut-droit) ── */
+.book-badge {
+  background:linear-gradient(135deg, #ff9500, #ff5500);
+  border-radius:10px; padding:10px 28px; text-align:center;
+  min-width:160px;
+}
+.book-badge .b1 {
+  font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; display:block;
+  /* ── SLOT : traduction (LSG, NEG, BDS…) ── */
+  color:rgba(255,255,255,0.5);
+}
+.book-badge .b1.filled { color:rgba(255,255,255,0.85); }
+.book-badge .b2 {
+  font-size:18px; font-weight:900; letter-spacing:1px; display:block;
+  /* ── SLOT : référence (Jean 3:16) ── */
+  color:rgba(255,255,255,0.3);
+}
+.book-badge .b2.filled { color:#fff; }
+
+/* ── ZONE VERSET (centre) ── */
+.verse-area {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:1300px; text-align:center;
+}
+
+.verse-open-quote {
+  font-family:'Dancing Script', cursive;
+  font-size:200px; color:rgba(255,140,0,0.15);
+  line-height:0.6; margin-bottom:20px; display:block;
+}
+
+/* ── SLOT : texte du verset ── */
+.verse-slot {
+  min-height:180px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px dashed rgba(255,140,0,0.2);
+  border-radius:8px;
+  margin-bottom:20px;
+  position:relative;
+}
+.verse-slot-hint {
+  font-size:16px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  color:rgba(255,140,0,0.2);
+}
+.verse-main {
+  font-size:52px; font-weight:700; color:#fff;
+  line-height:1.35; letter-spacing:0.5px;
+  text-shadow: 0 2px 30px rgba(255,100,0,0.3);
+  padding:0 20px;
+  display:none; /* caché tant que vide */
+}
+.verse-main.filled { display:block; }
+
+.verse-close-quote {
+  font-family:'Dancing Script', cursive;
+  font-size:200px; color:rgba(255,140,0,0.15);
+  line-height:0.3; display:block; text-align:right;
+}
+
+/* ── SLOT : pill référence ── */
+.ref-wrap {
+  display:flex; align-items:center; justify-content:center; gap:0;
+  margin-top:10px;
+}
+.ref-line {
+  flex:1; height:1px; max-width:200px;
+  background:linear-gradient(90deg, transparent, rgba(255,140,0,0.4));
+}
+.ref-line.r { background:linear-gradient(90deg, rgba(255,140,0,0.4), transparent); }
+.ref-pill {
+  background:rgba(255,140,0,0.12);
+  border:1px dashed rgba(255,140,0,0.25);
+  border-radius:30px; padding:10px 32px;
+  font-size:20px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+  margin:0 20px;
+  /* ── SLOT : référence pill ── */
+  color:rgba(255,180,80,0.25);
+}
+.ref-pill.filled {
+  border-style:solid;
+  border-color:rgba(255,140,0,0.3);
+  color:#ffb347;
+}
+
+/* ── LABEL BAS ── */
+.bottom-section {
+  position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+  text-align:center;
+}
+.bottom-label {
+  font-size:11px; font-weight:700; letter-spacing:4px;
+  color:rgba(255,180,80,0.4); text-transform:uppercase;
+}
+
+/* ── SUBSCRIBE ── */
+.sub-btn { position:absolute; bottom:0; right:0; background:#c0392b; border-top-left-radius:8px; padding:12px 16px; text-align:center; }
+.sub-btn span { font-size:11px; font-weight:700; color:#fff; letter-spacing:1px; display:block; }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="light-line"></div>
+<div class="bar-top"></div>
+<div class="bar-bottom"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="icc-logo">
+    <div class="icc-icon">
+      <svg viewBox="0 0 22 22" fill="none">
+        <path d="M11 2C11 2 5 7 5 13C5 16.9 7.7 20 11 20C14.3 20 17 16.9 17 13C17 7 11 2 11 2Z" stroke="white" stroke-width="1.2" fill="none"/>
+        <path d="M7 11 Q11 8 15 11" stroke="white" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="icc-t1">Impact Centre Chrétien</div>
+      <div class="icc-t2">Bordeaux-Ville</div>
+    </div>
+  </div>
+
+  <div class="book-badge">
+    <!-- ✏️ SLOT 1 : traduction -->
+    <span class="b1" id="slot-version">TRADUCTION</span>
+    <!-- ✏️ SLOT 2 : référence courte -->
+    <span class="b2" id="slot-ref">LIVRE 0:00</span>
+  </div>
+</div>
+
+<!-- ZONE VERSET -->
+<div class="verse-area">
+  <span class="verse-open-quote">"</span>
+
+  <div class="verse-slot" id="verse-slot">
+    <!-- ✏️ SLOT 3 : texte du verset -->
+    <span class="verse-slot-hint" id="slot-hint">TEXTE DU VERSET</span>
+    <div class="verse-main" id="slot-verse"></div>
+  </div>
+
+  <span class="verse-close-quote">"</span>
+
+  <div class="ref-wrap">
+    <div class="ref-line"></div>
+    <!-- ✏️ SLOT 4 : référence pill -->
+    <div class="ref-pill" id="slot-pill">LIVRE  0 : 00</div>
+    <div class="ref-line r"></div>
+  </div>
+</div>
+
+<!-- LABEL BAS -->
+<div class="bottom-section">
+  <!-- ✏️ SLOT 5 : label bas (optionnel) -->
+  <div class="bottom-label" id="slot-label">Prière du Midi · 12h30 – 13h30 · ICC Bordeaux</div>
+</div>
+
+<div class="sub-btn">
+  <span>ABONNEZ-</span>
+  <span>VOUS !</span>
+</div>
+
+<!--
+═══════════════════════════════════════════════════
+  MODE D'EMPLOI — remplir les 5 slots
+═══════════════════════════════════════════════════
+  Option A — éditer directement le HTML :
+    Cherche les balises id="slot-*" et modifie le texte.
+    Clic-droit sur la source OBS → Actualiser.
+
+  Option B — passer les valeurs par URL :
+    ?version=LSG&ref=Jean+3:16&verse=Car+Dieu...&pill=Jean+3+:+16&label=Prière+du+Midi
+
+    Exemple complet :
+    file:///…/08_verse_template.html
+      ?version=LSG
+      &ref=Jean%203%3A16
+      &verse=Car%20Dieu%20a%20tant%20aim%C3%A9%20le%20monde…
+      &pill=Jean%203%20%3A%2016
+═══════════════════════════════════════════════════
+-->
+<script>
+// Remplissage automatique via paramètres URL
+const p = new URLSearchParams(window.location.search);
+
+function fill(id, param, filledClass) {
+  const val = p.get(param);
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (val) {
+    el.textContent = val;
+    el.classList.add('filled');
+  }
+}
+
+fill('slot-version', 'version');
+fill('slot-ref',     'ref');
+fill('slot-pill',    'pill');
+fill('slot-label',   'label');
+
+const verse = p.get('verse');
+if (verse) {
+  document.getElementById('slot-hint').style.display  = 'none';
+  const vm = document.getElementById('slot-verse');
+  vm.textContent = verse;
+  vm.classList.add('filled');
+  document.getElementById('slot-version').classList.add('filled');
+  document.getElementById('slot-ref').classList.add('filled');
+  document.getElementById('slot-pill').classList.add('filled');
+  // supprimer la bordure pointillée du slot une fois rempli
+  document.getElementById('verse-slot').style.border = 'none';
+}
+</script>
+</body>
+</html>

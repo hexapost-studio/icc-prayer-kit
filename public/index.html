@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ICC Prayer Kit — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --orange:#ff8c00;--orange2:#ff6b00;--gold:#ffb347;
+  --bg:#0d0400;--bg2:#100600;--bg3:#1a0800;
+  --card:rgba(255,255,255,0.03);--border:rgba(255,140,0,0.15);
+  --text:#f5f0e8;--muted:rgba(255,255,255,0.4);
+}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+
+/* ── HEADER ── */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 32px;
+  background:linear-gradient(180deg,rgba(0,0,0,0.6) 0%,transparent);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-icon{width:38px;height:38px;border:1px solid rgba(255,255,255,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-icon svg{width:20px;height:20px;}
+.logo-text{line-height:1;}
+.logo-text .t1{font-size:9px;font-weight:400;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.logo-text .t2{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+.header-center{text-align:center;}
+.header-center h1{font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);}
+.header-center .subtitle{font-family:'Dancing Script',cursive;font-size:17px;color:rgba(255,180,80,0.6);}
+.live-pill{display:flex;align-items:center;gap:8px;background:rgba(255,68,68,0.15);border:1px solid rgba(255,68,68,0.3);border-radius:20px;padding:6px 16px;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#ff4444;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.live-pill span{font-size:11px;font-weight:700;letter-spacing:2px;color:#ff6666;}
+#clock{font-size:13px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:1px;}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:360px 1fr 320px;gap:0;flex:1;overflow:hidden;}
+
+/* ── PANELS ── */
+.panel{overflow-y:auto;padding:24px;border-right:1px solid var(--border);}
+.panel:last-child{border-right:none;}
+.panel-title{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,180,80,0.5);margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+
+/* ── FORM ── */
+label{display:block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+input[type=text],textarea,select{
+  width:100%;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;color:var(--text);font-family:'Montserrat',sans-serif;
+  font-size:13px;padding:10px 12px;outline:none;
+  transition:border-color .2s;
+}
+input[type=text]:focus,textarea:focus{border-color:rgba(255,140,0,0.5);}
+.field{margin-bottom:16px;}
+textarea{resize:vertical;min-height:48px;}
+
+.accent{width:40px;height:3px;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:2px;margin:20px 0 16px;}
+
+/* Prayer point cards */
+.point-card{
+  background:var(--card);border:1px solid var(--border);border-left:3px solid var(--orange);
+  border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:10px;
+}
+.point-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.point-num-badge{font-size:18px;font-weight:900;color:var(--orange);}
+.state-select{
+  background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.1);border-radius:6px;
+  color:var(--text);font-size:11px;font-weight:700;padding:4px 8px;cursor:pointer;
+  font-family:'Montserrat',sans-serif;
+}
+.state-select.done{border-color:rgba(255,140,0,0.3);color:rgba(255,255,255,0.4);}
+.state-select.active{border-color:var(--orange);color:var(--gold);}
+.point-inputs input,.point-inputs textarea{margin-bottom:6px;}
+.mini{font-size:12px;}
+.mini::placeholder{color:rgba(255,255,255,0.2);}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:8px;border:none;
+  font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:opacity .2s,transform .1s;
+  letter-spacing:0.5px;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:linear-gradient(135deg,#a84800,var(--orange2));color:#fff;width:100%;}
+.btn-ghost{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.1);}
+.btn-sm{padding:7px 14px;font-size:11px;}
+.btn:disabled{opacity:0.4;cursor:default;}
+.save-row{margin-top:20px;display:flex;flex-direction:column;gap:8px;}
+.save-status{font-size:11px;color:rgba(255,180,80,0.5);text-align:center;height:16px;transition:.3s;}
+.save-status.ok{color:#5ddb8f;}
+
+/* ── CENTER PANEL ── */
+.tabs{display:flex;gap:4px;margin-bottom:20px;background:rgba(0,0,0,0.3);border-radius:8px;padding:4px;}
+.tab{flex:1;padding:8px;border:none;background:transparent;color:var(--muted);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:6px;transition:.2s;}
+.tab.active{background:rgba(255,140,0,0.15);color:var(--gold);}
+.tab-content{display:none;}
+.tab-content.active{display:flex;flex-direction:column;gap:16px;}
+
+/* Bible iframe */
+.bible-frame{
+  width:100%;height:480px;border:1px solid var(--border);border-radius:8px;
+  background:#000;overflow:hidden;
+}
+.bible-frame iframe{width:100%;height:100%;border:none;border-radius:8px;}
+
+/* Claude panel */
+.claude-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;}
+.claude-badge{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.claude-badge .icon{width:28px;height:28px;background:linear-gradient(135deg,#a84800,var(--orange2));border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.claude-badge .icon svg{width:16px;height:16px;fill:#fff;}
+.claude-badge .name{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+.claude-badge .model{font-size:10px;color:var(--muted);margin-top:1px;}
+
+.prompt-area{position:relative;}
+.prompt-area textarea{min-height:72px;padding-right:50px;}
+.prompt-area kbd{position:absolute;bottom:10px;right:10px;background:rgba(255,255,255,0.08);border-radius:4px;padding:2px 6px;font-size:10px;font-family:monospace;color:var(--muted);}
+
+.response-box{
+  background:rgba(0,0,0,0.3);border:1px solid rgba(255,140,0,0.15);border-left:3px solid var(--orange);
+  border-radius:0 8px 8px 0;padding:14px 16px;min-height:64px;
+  font-size:14px;line-height:1.65;color:var(--text);
+}
+.response-box.empty{color:rgba(255,255,255,0.2);font-style:italic;font-size:13px;}
+.cursor-blink{display:inline-block;width:2px;height:1em;background:var(--orange);margin-left:2px;vertical-align:text-bottom;animation:blink .7s step-end infinite;}
+.cursor-blink.hidden{display:none;}
+
+.sys-toggle{cursor:pointer;font-size:10px;color:var(--muted);user-select:none;margin-top:4px;display:inline-block;}
+.sys-content{margin-top:8px;}
+
+.claude-status{font-size:11px;color:var(--muted);height:16px;margin-top:4px;}
+.claude-status.thinking{color:var(--orange);}
+.claude-status.ok{color:#5ddb8f;}
+.claude-status.err{color:#ff6b6b;}
+
+/* History */
+.history-title{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:8px;}
+.history-list{display:flex;flex-direction:column;gap:8px;margin-top:8px;max-height:240px;overflow-y:auto;}
+.h-item{background:rgba(0,0,0,0.2);border-left:2px solid rgba(255,140,0,0.3);border-radius:0 6px 6px 0;padding:8px 12px;}
+.h-item .q{font-size:10px;color:var(--muted);margin-bottom:3px;}
+.h-item .a{font-size:12px;line-height:1.5;color:rgba(255,240,220,0.8);}
+
+/* ── RIGHT PANEL ── */
+.obs-section{margin-bottom:24px;}
+.obs-section-title{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,180,80,0.4);margin-bottom:12px;}
+.link-row{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.06);border-radius:8px;
+  padding:8px 12px;margin-bottom:6px;cursor:pointer;
+  transition:border-color .2s;
+}
+.link-row:hover{border-color:rgba(255,140,0,0.3);}
+.link-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0;}
+.link-dot.bible{background:#4ade80;}
+.link-dot.full{background:rgba(255,255,255,0.3);}
+.link-text{flex:1;overflow:hidden;}
+.link-label{font-size:11px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.link-url{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.link-copy{font-size:10px;font-weight:700;color:rgba(255,180,80,0.5);white-space:nowrap;flex-shrink:0;padding:3px 8px;border:1px solid rgba(255,140,0,0.2);border-radius:4px;background:transparent;cursor:pointer;font-family:'Montserrat',sans-serif;}
+.link-copy:hover{border-color:var(--orange);color:var(--gold);}
+.copy-ok{color:#5ddb8f!important;}
+
+.obs-guide{background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:12px;line-height:1.8;color:rgba(255,255,255,0.5);}
+.obs-guide strong{color:var(--gold);}
+.obs-guide code{background:rgba(255,140,0,0.1);border-radius:4px;padding:1px 5px;font-size:11px;color:var(--gold);}
+
+.freeshow-box{background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;padding:14px;}
+.freeshow-box p{font-size:12px;line-height:1.7;color:rgba(255,255,255,0.5);margin-bottom:8px;}
+.freeshow-box a{color:var(--gold);text-decoration:none;}
+
+/* ── SCROLLBARS ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(255,140,0,0.2);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 22 22" fill="none">
+        <path d="M11 2C11 2 5 7 5 13C5 16.9 7.7 20 11 20C14.3 20 17 16.9 17 13C17 7 11 2 11 2Z" stroke="white" stroke-width="1.2"/>
+        <path d="M7 11 Q11 8 15 11" stroke="white" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="t1">Impact Centre Chrétien</div>
+      <div class="t2">Bordeaux-Ville</div>
+    </div>
+  </div>
+  <div class="header-center">
+    <h1>Prayer Kit · Dashboard</h1>
+    <div class="subtitle">Prière du Midi</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div id="clock"></div>
+    <div class="live-pill"><div class="live-dot"></div><span>EN DIRECT</span></div>
+  </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- ── COL 1 : SESSION ── -->
+  <div class="panel">
+    <div class="panel-title">Préparation de session</div>
+
+    <div class="field">
+      <label>Prédicateur / Animateur</label>
+      <input type="text" id="f-speaker" placeholder="Pasteur Jean Dupont"/>
+    </div>
+    <div class="field">
+      <label>Thème du jour</label>
+      <input type="text" id="f-theme" placeholder="La puissance de la prière persistante"/>
+    </div>
+    <div class="field">
+      <label>Verset du jour</label>
+      <input type="text" id="f-versetRef" placeholder="Jean 3:16" style="margin-bottom:6px;"/>
+      <textarea id="f-versetText" placeholder="Texte du verset…" style="min-height:60px;"></textarea>
+    </div>
+
+    <div class="accent"></div>
+    <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,180,80,0.4);margin-bottom:14px;">Points de prière</div>
+
+    <div id="points-editor"></div>
+
+    <div class="save-row">
+      <button class="btn btn-primary" id="save-btn" onclick="saveSession()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+        Sauvegarder la session
+      </button>
+      <div class="save-status" id="save-status"></div>
+    </div>
+  </div>
+
+  <!-- ── COL 2 : BIBLE + CLAUDE ── -->
+  <div class="panel">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('bible',this)">📖 Bible</button>
+      <button class="tab" onclick="switchTab('claude',this)">✨ Claude IA</button>
+    </div>
+
+    <!-- BIBLE TAB -->
+    <div class="tab-content active" id="tab-bible">
+      <div class="bible-frame">
+        <iframe src="https://firstfruitsstudio.com/obs-bible/dock/" title="Bible Plugin OBS" allowfullscreen></iframe>
+      </div>
+      <div class="obs-guide" style="font-size:11px;line-height:1.7;">
+        <strong>Bible Plugin OBS</strong><br/>
+        Ajoutez dans OBS → Source Navigateur :<br/>
+        <code>https://firstfruitsstudio.com/obs-bible/browser/</code><br/>
+        Largeur <code>1920</code> · Hauteur <code>1080</code>
+      </div>
+    </div>
+
+    <!-- CLAUDE TAB -->
+    <div class="tab-content" id="tab-claude">
+      <div class="claude-box">
+        <div class="claude-badge">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14h-2v-2h2zm0-4h-2V7h2z"/></svg>
+          </div>
+          <div>
+            <div class="name">Claude IA · ICC</div>
+            <div class="model">Opus 4.8 · Assistant de prière</div>
+          </div>
+        </div>
+
+        <div class="prompt-area field">
+          <label>Demande / Prompt</label>
+          <textarea id="prompt-input" placeholder="Ex : Génère une prière pour la France…&#10;Ex : Quel verset sur la guérison ?&#10;Ex : Résume Romains 8:28" onkeydown="if(event.ctrlKey&&event.key==='Enter')sendPrompt()"></textarea>
+          <kbd>Ctrl+↵</kbd>
+        </div>
+
+        <details>
+          <summary class="sys-toggle">Personnaliser le prompt système</summary>
+          <div class="sys-content field">
+            <textarea id="sys-input" placeholder="Tu es un assistant de prière pour ICC Bordeaux…" style="min-height:60px;font-size:12px;"></textarea>
+          </div>
+        </details>
+
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn btn-primary" id="send-btn" onclick="sendPrompt()" style="flex:1;">
+            Envoyer sur OBS
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="clearResponse()">Effacer</button>
+        </div>
+        <div class="claude-status" id="claude-status">Prêt</div>
+      </div>
+
+      <div class="claude-box">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,180,80,0.4);margin-bottom:10px;">Réponse en cours</div>
+        <div class="response-box empty" id="response-box">La réponse de Claude s'affichera ici et en direct dans OBS…<span class="cursor-blink hidden" id="cursor"></span></div>
+      </div>
+
+      <div>
+        <div class="history-title">Historique</div>
+        <div class="history-list" id="history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COL 3 : OBS ── -->
+  <div class="panel">
+    <div class="panel-title">Sources OBS</div>
+
+    <div class="obs-guide" style="margin-bottom:20px;">
+      Dans OBS : <strong>+</strong> → <strong>Navigateur</strong><br/>
+      Largeur <code>1920</code> · Hauteur <code>1080</code><br/>
+      ✓ Actualiser quand la scène devient active
+    </div>
+
+    <div class="obs-section">
+      <div class="obs-section-title">Dynamiques (ce serveur)</div>
+      <div id="dynamic-links"></div>
+    </div>
+
+    <div class="obs-section">
+      <div class="obs-section-title">Bible Plugin</div>
+      <div class="link-row" onclick="copyLink('https://firstfruitsstudio.com/obs-bible/browser/')">
+        <div class="link-dot bible"></div>
+        <div class="link-text">
+          <div class="link-label">Bible Browser Source</div>
+          <div class="link-url">firstfruitsstudio.com/obs-bible/browser/</div>
+        </div>
+        <button class="link-copy" onclick="event.stopPropagation();copyLink('https://firstfruitsstudio.com/obs-bible/browser/',this)">Copier</button>
+      </div>
+      <div class="link-row" onclick="copyLink('https://firstfruitsstudio.com/obs-bible/dock/')">
+        <div class="link-dot bible"></div>
+        <div class="link-text">
+          <div class="link-label">Bible Dock (OBS)</div>
+          <div class="link-url">firstfruitsstudio.com/obs-bible/dock/</div>
+        </div>
+        <button class="link-copy" onclick="event.stopPropagation();copyLink('https://firstfruitsstudio.com/obs-bible/dock/',this)">Copier</button>
+      </div>
+    </div>
+
+    <div class="obs-section">
+      <div class="obs-section-title">Fichiers statiques (ICC Pack)</div>
+      <div class="obs-guide" style="font-size:11px;margin-bottom:8px;">
+        Ajoute les fichiers <strong>.html</strong> du pack directement :<br/>
+        OBS → + → Navigateur → <strong>Fichier local</strong>
+      </div>
+      <div id="static-scenes"></div>
+    </div>
+
+    <div class="obs-section">
+      <div class="obs-section-title">FreeShow (Chants & Diapositives)</div>
+      <div class="freeshow-box">
+        <p>Application gratuite multi-plateforme pour présenter des chants, des textes et des slides dans OBS.</p>
+        <p><a href="https://freeshow.app" target="_blank">freeshow.app</a> — télécharger et installer</p>
+        <p>Connexion OBS via <strong>NDI</strong> ou <strong>Virtual Camera</strong>.</p>
+        <p>Format Bible : <code>.fsb</code> — disponible sur le site.</p>
+      </div>
+    </div>
+
+    <div class="obs-section">
+      <div class="obs-section-title">Scènes recommandées</div>
+      <div class="obs-guide" style="font-size:11px;line-height:2;">
+        <strong>1 · AVANT</strong> → 01_waiting_screen.html<br/>
+        <strong>2 · DIRECT</strong> → Caméra + 07 + 02 + 04<br/>
+        <strong>3 · POINTS</strong> → overlay-prayer-points<br/>
+        <strong>4 · VERSET</strong> → 08_verse_display.html<br/>
+        <strong>5 · CLAUDE</strong> → overlay-claude + Caméra<br/>
+        <strong>6 · CTA</strong> → Caméra + 02 + 06<br/>
+        <strong>7 · PAUSE</strong> → 12_pause_screen.html<br/>
+        <strong>8 · FIN</strong> → 05_outro_screen.html
+      </div>
+    </div>
+
+  </div>
+</div><!-- /layout -->
+
+<script>
+const BASE = window.location.origin;
+
+// ── Clock ──
+function updateClock(){
+  const n=new Date();
+  document.getElementById('clock').textContent=
+    n.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+setInterval(updateClock,1000);updateClock();
+
+// ── Dynamic OBS links ──
+const DYNAMIC = [
+  {label:'Points de prière (live)',url:'/overlay-prayer-points.html',dot:'orange'},
+  {label:'Claude IA Overlay',url:'/overlay-claude.html',dot:'orange'},
+];
+const STATIC_SCENES = [
+  '01 · Attente (waiting screen)',
+  '02 · Overlay principal (logo+verset)',
+  '03 · Lower third (thème)',
+  '04 · Timer haut-droite',
+  '05 · Outro',
+  '06 · WhatsApp CTA',
+  '07 · Cadre webcam',
+  '08 · Grand verset',
+  '10 · Alertes',
+  '11 · Chat box',
+  '12 · Pause musicale',
+];
+
+function renderLinks(){
+  const c=document.getElementById('dynamic-links');
+  c.innerHTML=DYNAMIC.map(l=>`
+    <div class="link-row" onclick="copyLink('${BASE+l.url}')">
+      <div class="link-dot"></div>
+      <div class="link-text">
+        <div class="link-label">${l.label}</div>
+        <div class="link-url">${BASE+l.url}</div>
+      </div>
+      <button class="link-copy" onclick="event.stopPropagation();copyLink('${BASE+l.url}',this)">Copier</button>
+    </div>`).join('');
+  document.getElementById('static-scenes').innerHTML=STATIC_SCENES.map(s=>`
+    <div class="link-row" style="cursor:default;">
+      <div class="link-dot full"></div>
+      <div class="link-text"><div class="link-label">${s}</div></div>
+    </div>`).join('');
+}
+renderLinks();
+
+function copyLink(url,btn){
+  navigator.clipboard.writeText(url);
+  if(btn){const orig=btn.textContent;btn.textContent='✓ Copié!';btn.classList.add('copy-ok');setTimeout(()=>{btn.textContent=orig;btn.classList.remove('copy-ok');},2000);}
+}
+
+// ── Tabs ──
+function switchTab(id,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+// ── SSE ──
+let session={};
+const es=new EventSource('/events');
+es.onmessage=e=>{
+  const msg=JSON.parse(e.data);
+  if(msg.type==='session'){session=msg.session;populateForm(session);}
+  if(msg.type==='claude-start'){
+    currentText='';
+    const rb=document.getElementById('response-box');
+    rb.classList.remove('empty');rb.textContent='';
+    rb.appendChild(document.getElementById('cursor'));
+    document.getElementById('cursor').classList.remove('hidden');
+    document.getElementById('claude-status').textContent='Claude réfléchit…';
+    document.getElementById('claude-status').className='claude-status thinking';
+    currentQ=msg.prompt;
+    currentItem=document.createElement('div');
+    currentItem.className='h-item';
+    currentItem.innerHTML=`<div class="q">Q : ${esc(msg.prompt)}</div><div class="a">…</div>`;
+    document.getElementById('history-list').prepend(currentItem);
+  }
+  if(msg.type==='claude-token'){
+    currentText+=msg.text;
+    const rb=document.getElementById('response-box');
+    rb.textContent=currentText;
+    rb.appendChild(document.getElementById('cursor'));
+    if(currentItem)currentItem.querySelector('.a').textContent=currentText;
+  }
+  if(msg.type==='claude-done'){
+    document.getElementById('cursor').classList.add('hidden');
+    document.getElementById('claude-status').textContent='Affiché dans OBS ✓';
+    document.getElementById('claude-status').className='claude-status ok';
+    document.getElementById('send-btn').disabled=false;
+    setTimeout(()=>{document.getElementById('claude-status').textContent='Prêt';document.getElementById('claude-status').className='claude-status';},3000);
+  }
+  if(msg.type==='claude-error'){
+    document.getElementById('cursor').classList.add('hidden');
+    document.getElementById('claude-status').textContent='Erreur : '+msg.message;
+    document.getElementById('claude-status').className='claude-status err';
+    document.getElementById('send-btn').disabled=false;
+  }
+};
+
+let currentText='',currentQ='',currentItem=null;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ── Form population ──
+function populateForm(s){
+  setVal('f-speaker',s.speaker);
+  setVal('f-theme',s.theme);
+  setVal('f-versetRef',s.versetRef);
+  setVal('f-versetText',s.versetText);
+  renderPointsEditor(s.points);
+}
+function setVal(id,v){const el=document.getElementById(id);if(el&&document.activeElement!==el)el.value=v||'';}
+
+// ── Prayer point editor ──
+function renderPointsEditor(points){
+  const focused=document.activeElement?.dataset?.field;
+  const container=document.getElementById('points-editor');
+  if(!container)return;
+  container.innerHTML=points.map((p,i)=>`
+    <div class="point-card">
+      <div class="point-card-header">
+        <span class="point-num-badge">${p.num}</span>
+        <select class="state-select ${p.state}" onchange="setState(${i},this.value)" title="État">
+          <option value="pending" ${p.state==='pending'?'selected':''}>⏳ En attente</option>
+          <option value="active" ${p.state==='active'?'selected':''}>▶ En cours</option>
+          <option value="done" ${p.state==='done'?'selected':''}>✓ Terminé</option>
+        </select>
+      </div>
+      <div class="point-inputs">
+        <input type="text" class="mini" data-field="p${i}t" data-i="${i}" data-k="title"
+          value="${esc(p.title)}" placeholder="Titre du point"
+          oninput="updatePoint(${i},'title',this.value)"/>
+        <textarea class="mini" data-field="p${i}d" data-i="${i}" data-k="desc"
+          placeholder="Description courte" rows="2"
+          oninput="updatePoint(${i},'desc',this.value)">${esc(p.desc)}</textarea>
+        <input type="text" class="mini" data-field="p${i}v" data-i="${i}" data-k="verse"
+          value="${esc(p.verse)}" placeholder="Référence biblique"
+          oninput="updatePoint(${i},'verse',this.value)"/>
+      </div>
+    </div>`).join('');
+}
+
+function updatePoint(i,key,val){
+  if(!session.points)return;
+  session.points[i][key]=val;
+}
+
+function setState(i,state){
+  fetch('/session/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({index:i,state})});
+  if(session.points)session.points[i].state=state;
+  // Re-render selects to update class
+  document.querySelectorAll('.state-select').forEach((el,idx)=>{
+    el.className='state-select '+(session.points[idx]?.state||'pending');
+  });
+}
+
+async function saveSession(){
+  const btn=document.getElementById('save-btn');
+  const status=document.getElementById('save-status');
+  btn.disabled=true;
+  const payload={
+    speaker:document.getElementById('f-speaker').value,
+    theme:document.getElementById('f-theme').value,
+    versetRef:document.getElementById('f-versetRef').value,
+    versetText:document.getElementById('f-versetText').value,
+    points:session.points,
+  };
+  try{
+    await fetch('/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    status.textContent='Session sauvegardée ✓';status.className='save-status ok';
+  }catch{status.textContent='Erreur réseau';status.className='save-status';}
+  btn.disabled=false;
+  setTimeout(()=>{status.textContent='';status.className='save-status';},3000);
+}
+
+async function sendPrompt(){
+  const p=document.getElementById('prompt-input').value.trim();
+  if(!p)return;
+  const sys=document.getElementById('sys-input').value.trim()||undefined;
+  document.getElementById('send-btn').disabled=true;
+  document.getElementById('prompt-input').value='';
+  await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p,system:sys})});
+}
+
+function clearResponse(){
+  const rb=document.getElementById('response-box');
+  rb.textContent='La réponse de Claude s\'affichera ici et en direct dans OBS…';
+  rb.classList.add('empty');
+  currentText='';
+}
+</script>
+</body>
+</html>

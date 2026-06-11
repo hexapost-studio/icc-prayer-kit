@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Pill référence</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:'Montserrat',sans-serif;}
+.verse-area{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:1300px;text-align:center;
+}
+/* spacer to push pill below verse height */
+.spacer{height:330px;}
+.ref-wrap{display:flex;align-items:center;justify-content:center;gap:0;}
+.ref-line{flex:1;height:1px;max-width:200px;background:linear-gradient(90deg,transparent,rgba(255,140,0,.4));}
+.ref-line.r{background:linear-gradient(90deg,rgba(255,140,0,.4),transparent);}
+.ref-pill{
+  background:rgba(255,140,0,.12);
+  border:1px solid rgba(255,140,0,.3);
+  border-radius:30px;padding:10px 32px;
+  font-size:20px;font-weight:700;color:#ffb347;letter-spacing:3px;text-transform:uppercase;
+  margin:0 20px;
+}
+</style></head>
+<body>
+<div class="verse-area">
+  <div class="spacer"></div>
+  <div class="ref-wrap">
+    <div class="ref-line"></div>
+    <!-- ✏️ MODIFIER LA RÉFÉRENCE ICI -->
+    <div class="ref-pill" id="ref-pill">Jean 3 : 16</div>
+    <div class="ref-line r"></div>
+  </div>
+</div>
+</body>
+</html>

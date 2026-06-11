@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ICC – Affichage Verset</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:1920px; height:1080px; overflow:hidden;
+  font-family:'Montserrat', sans-serif;
+  background:#100600;
+}
+
+.bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 1000px 600px at 50% 50%, rgba(255,100,0,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 500px 400px at 10% 20%, rgba(255,80,0,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 400px at 90% 80%, rgba(200,60,0,0.06) 0%, transparent 60%),
+    linear-gradient(160deg, #1e0800 0%, #100600 50%, #080300 100%);
+}
+
+/* Horizontal light line through middle */
+.light-line {
+  position:absolute; top:50%; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,150,50,0.15) 30%, rgba(255,180,80,0.3) 50%, rgba(255,150,50,0.15) 70%, transparent);
+  transform:translateY(-1px);
+}
+
+/* Top & bottom orange bars */
+.bar-top, .bar-bottom {
+  position:absolute; left:0; right:0; height:5px;
+  background:linear-gradient(90deg, transparent, #ff8c00 30%, #ffb347 50%, #ff8c00 70%, transparent);
+}
+.bar-top { top:0; } .bar-bottom { bottom:0; }
+
+/* Top bar */
+.top-bar {
+  position:absolute; top:0; left:0; right:0; height:80px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 60px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+}
+.icc-logo { display:flex; align-items:center; gap:12px; }
+.icc-icon { width:40px; height:40px; border:1px solid rgba(255,255,255,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.icc-icon svg { width:22px; height:22px; }
+.icc-t1 { font-size:10px; font-weight:400; letter-spacing:2px; color:rgba(255,255,255,0.5); text-transform:uppercase; }
+.icc-t2 { font-size:12px; font-weight:700; letter-spacing:2px; color:#fff; text-transform:uppercase; }
+
+.book-badge {
+  background:linear-gradient(135deg, #ff9500, #ff5500);
+  border-radius:10px; padding:10px 28px; text-align:center;
+}
+.book-badge .b1 { font-size:12px; font-weight:700; color:rgba(255,255,255,0.8); letter-spacing:2px; text-transform:uppercase; display:block; }
+.book-badge .b2 { font-size:18px; font-weight:900; color:#fff; letter-spacing:1px; display:block; }
+
+/* MAIN VERSE AREA */
+.verse-area {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:1300px; text-align:center;
+}
+
+.verse-open-quote {
+  font-family:'Dancing Script', cursive;
+  font-size:200px; color:rgba(255,140,0,0.15);
+  line-height:0.6; margin-bottom:20px;
+  display:block;
+}
+
+.verse-main {
+  font-size:52px; font-weight:700; color:#fff;
+  line-height:1.35; letter-spacing:0.5px;
+  text-shadow: 0 2px 30px rgba(255,100,0,0.3);
+  margin-bottom:40px;
+}
+
+.verse-close-quote {
+  font-family:'Dancing Script', cursive;
+  font-size:200px; color:rgba(255,140,0,0.15);
+  line-height:0.3; display:block; text-align:right;
+}
+
+/* Reference pill */
+.ref-wrap {
+  display:flex; align-items:center; justify-content:center; gap:0;
+  margin-top:10px;
+}
+.ref-line {
+  flex:1; height:1px; max-width:200px;
+  background:linear-gradient(90deg, transparent, rgba(255,140,0,0.4));
+}
+.ref-line.r { background:linear-gradient(90deg, rgba(255,140,0,0.4), transparent); }
+.ref-pill {
+  background:rgba(255,140,0,0.12);
+  border:1px solid rgba(255,140,0,0.3);
+  border-radius:30px; padding:10px 32px;
+  font-size:20px; font-weight:700; color:#ffb347; letter-spacing:3px; text-transform:uppercase;
+  margin:0 20px;
+}
+
+/* Bottom section */
+.bottom-section {
+  position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+  text-align:center;
+}
+.bottom-label { font-size:11px; font-weight:700; letter-spacing:4px; color:rgba(255,180,80,0.4); text-transform:uppercase; }
+
+/* Subscribe corner */
+.sub-btn { position:absolute; bottom:0; right:0; background:#c0392b; border-top-left-radius:8px; padding:12px 16px; text-align:center; }
+.sub-btn span { font-size:11px; font-weight:700; color:#fff; letter-spacing:1px; display:block; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="light-line"></div>
+<div class="bar-top"></div>
+<div class="bar-bottom"></div>
+
+<!-- Top -->
+<div class="top-bar">
+  <div class="icc-logo">
+    <div class="icc-icon">
+      <svg viewBox="0 0 22 22" fill="none">
+        <path d="M11 2C11 2 5 7 5 13C5 16.9 7.7 20 11 20C14.3 20 17 16.9 17 13C17 7 11 2 11 2Z" stroke="white" stroke-width="1.2" fill="none"/>
+        <path d="M7 11 Q11 8 15 11" stroke="white" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="icc-t1">Impact Centre Chrétien</div>
+      <div class="icc-t2">Bordeaux-Ville</div>
+    </div>
+  </div>
+
+  <div class="book-badge">
+    <span class="b1" id="bible-version">LSG</span>
+    <span class="b2" id="bible-ref">Jean 3:16</span>
+  </div>
+</div>
+
+<!-- Verse -->
+<div class="verse-area">
+  <span class="verse-open-quote">"</span>
+  <div class="verse-main" id="verse-text">
+    Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.
+  </div>
+  <span class="verse-close-quote">"</span>
+
+  <div class="ref-wrap">
+    <div class="ref-line"></div>
+    <div class="ref-pill" id="ref-pill">Jean 3 : 16</div>
+    <div class="ref-line r"></div>
+  </div>
+</div>
+
+<div class="bottom-section">
+  <div class="bottom-label">Prière du Midi · 12h30 – 13h30 · ICC Bordeaux</div>
+</div>
+
+<div class="sub-btn">
+  <span>ABONNEZ-</span>
+  <span>VOUS !</span>
+</div>
+</body>
+</html>

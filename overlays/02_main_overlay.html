@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ICC – Overlay Principal (Transparent)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:1920px; height:1080px; overflow:hidden;
+  font-family:'Montserrat', sans-serif;
+  background:transparent;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  position:absolute; top:0; left:0; right:0;
+  height:80px;
+  display:flex; align-items:center;
+  justify-content:space-between;
+  padding:0 50px;
+}
+
+/* Top-left: speaker name (Yvan Castanou style) */
+.speaker-name {
+  line-height:1.1;
+  font-style:italic;
+}
+.speaker-name .first {
+  font-family:'Dancing Script', cursive;
+  font-size:34px; color:#fff; font-weight:600;
+  text-shadow:0 2px 8px rgba(0,0,0,0.8);
+}
+.speaker-name .last {
+  font-family:'Dancing Script', cursive;
+  font-size:28px; color:#fff; font-weight:600; display:block;
+  text-shadow:0 2px 8px rgba(0,0,0,0.8);
+}
+
+/* Top-right: show logo */
+.show-logo {
+  text-align:right; line-height:1.0;
+}
+.show-logo .l1 {
+  font-size:16px; font-weight:900; letter-spacing:2px;
+  color:#fff; text-transform:uppercase;
+  text-shadow:0 2px 8px rgba(0,0,0,0.8);
+}
+.show-logo .l1 .dot { color:#ffb347; }
+.show-logo .l2 {
+  font-family:'Dancing Script', cursive;
+  font-size:13px; color:#ffb347; display:inline;
+  text-shadow:0 1px 6px rgba(0,0,0,0.8);
+  vertical-align:middle; margin-right:4px;
+}
+.show-logo .l3 {
+  font-size:24px; font-weight:900; letter-spacing:2px;
+  color:#fff; text-transform:uppercase;
+  text-shadow:0 2px 8px rgba(0,0,0,0.8);
+  display:block;
+}
+
+/* ── BOTTOM ZONE ── */
+
+/* White verse pill bar (full bottom) */
+.verse-bar {
+  position:absolute;
+  bottom:0; left:0; right:0;
+  background:#fff;
+  padding:18px 180px 18px 30px;
+  display:flex; align-items:center; gap:0;
+  min-height:90px;
+  clip-path: polygon(0 0, calc(100% - 140px) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.verse-bar-left {
+  width:160px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.verse-logo-circle {
+  width:60px; height:60px; border-radius:50%;
+  background:linear-gradient(135deg, #ff8c00, #ff4500);
+  display:flex; align-items:center; justify-content:center;
+}
+.verse-logo-circle svg { width:34px; height:34px; }
+
+.verse-content { flex:1; }
+.verse-text {
+  font-size:26px; font-weight:400; color:#1a0800; line-height:1.4;
+  font-style:italic;
+}
+.verse-text strong { font-weight:700; }
+
+/* Bible ref badge – orange pill top-right of bar */
+.ref-badge {
+  position:absolute; bottom:96px; right:60px;
+  background:linear-gradient(135deg, #ff9500, #ff6b00);
+  border-radius:12px;
+  padding:10px 24px; text-align:center;
+}
+.ref-badge .rb1 { font-size:13px; font-weight:700; color:#fff; letter-spacing:1px; display:block; }
+.ref-badge .rb2 { font-size:15px; font-weight:900; color:#fff; letter-spacing:0.5px; display:block; }
+
+/* ── ICC Watermark bottom-right ── */
+.icc-watermark {
+  position:absolute; bottom:98px; right:60px;
+}
+.watermark-inner {
+  display:flex; align-items:center; gap:8px;
+}
+.wm-icon { width:32px; height:32px; border:1px solid rgba(255,255,255,0.5); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.wm-text .w1 { font-size:9px; font-weight:400; letter-spacing:2px; color:rgba(255,255,255,0.7); text-transform:uppercase; }
+.wm-text .w2 { font-size:11px; font-weight:700; letter-spacing:2px; color:#fff; text-transform:uppercase; }
+
+/* ── SUBSCRIBE button bottom-right ── */
+.sub-btn {
+  position:absolute; bottom:0; right:0;
+  background:#c0392b;
+  padding:12px 16px;
+  border-top-left-radius:8px;
+  text-align:center;
+}
+.sub-btn span { font-size:11px; font-weight:700; color:#fff; letter-spacing:1px; display:block; }
+
+/* Live clock top-center */
+.live-clock {
+  position:absolute; top:20px; left:50%; transform:translateX(-50%);
+  background:rgba(0,0,0,0.5);
+  border:1px solid rgba(255,180,80,0.3);
+  border-radius:30px;
+  padding:6px 28px;
+  display:flex; align-items:center; gap:12px;
+}
+.live-badge {
+  background:#ff4444; border-radius:4px;
+  padding:2px 8px;
+  font-size:10px; font-weight:700; color:#fff; letter-spacing:2px;
+}
+.clock-time {
+  font-size:18px; font-weight:700; color:#fff; letter-spacing:3px;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.live-dot { width:8px; height:8px; border-radius:50%; background:#ff4444; animation:blink 1.5s infinite; }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="top-bar">
+  <div class="speaker-name">
+    <span class="first">Impact Centre</span>
+    <span class="last">Chrétien</span>
+  </div>
+
+  <div class="live-clock">
+    <div class="live-dot"></div>
+    <div class="live-badge">EN DIRECT</div>
+    <div class="clock-time" id="clock">12:30</div>
+  </div>
+
+  <div class="show-logo">
+    <div class="l1">PRI<span class="dot">È</span>RE</div>
+    <div>
+      <span class="l2">du</span>
+      <span class="l3">MIDI</span>
+    </div>
+  </div>
+</div>
+
+<!-- Verse bar at bottom -->
+<div class="verse-bar" id="verse-bar">
+  <div class="verse-bar-left">
+    <div class="verse-logo-circle">
+      <!-- Sunrise icon -->
+      <svg viewBox="0 0 34 34" fill="none">
+        <path d="M17 8 L17 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M7 18 L4 18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M27 18 L30 18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M10.2 11.2 L8 9" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M23.8 11.2 L26 9" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M8 22 Q8 16 17 16 Q26 16 26 22" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="17" cy="18" r="4" stroke="white" stroke-width="1.5" fill="none"/>
+        <line x1="5" y1="26" x2="29" y2="26" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="verse-content">
+    <div class="verse-text" id="verse-text">
+      « Cherchez l'Éternel pendant qu'il se trouve, invoquez-le pendant qu'il est près. »
+    </div>
+  </div>
+</div>
+
+<!-- Bible reference badge -->
+<div class="ref-badge">
+  <span class="rb1">LSG</span>
+  <span class="rb2" id="verse-ref">Ésaïe 55:6</span>
+</div>
+
+<!-- Subscribe -->
+<div class="sub-btn">
+  <span>ABONNEZ-</span>
+  <span>VOUS !</span>
+</div>
+
+<script>
+function tick() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = h+':'+m+':'+s;
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>

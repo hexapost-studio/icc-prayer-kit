@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Badge référence</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:'Montserrat',sans-serif;}
+.top-bar{
+  position:absolute;top:0;left:0;right:0;height:80px;
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:0 60px;
+}
+.book-badge{
+  background:linear-gradient(135deg,#ff9500,#ff5500);
+  border-radius:10px;padding:10px 28px;text-align:center;
+}
+.book-badge .b1{font-size:12px;font-weight:700;color:rgba(255,255,255,.8);letter-spacing:2px;text-transform:uppercase;display:block;}
+.book-badge .b2{font-size:18px;font-weight:900;color:#fff;letter-spacing:1px;display:block;}
+</style></head>
+<body>
+<div class="top-bar">
+  <div class="book-badge">
+    <span class="b1" id="bible-version">LSG</span>
+    <span class="b2" id="bible-ref">Jean 3:16</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ICC Prayer Kit — Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Dancing+Script:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --orange:#ff8c00;--orange2:#ff6b00;--gold:#ffb347;
+  --bg:#0d0400;--bg2:#100600;--card:rgba(255,255,255,0.03);
+  --border:rgba(255,140,0,0.15);--text:#f0ead8;--muted:rgba(255,255,255,0.45);
+  --green:#5ddb8f;--red:#ff6b6b;--blue:#6cb4ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+
+/* ── SIDEBAR ── */
+nav{
+  position:fixed;top:0;left:0;width:260px;height:100vh;
+  background:#080200;border-right:1px solid var(--border);
+  overflow-y:auto;padding:24px 0;z-index:100;
+}
+.nav-logo{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.nav-logo .t1{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.nav-logo .t2{font-size:14px;font-weight:900;color:var(--orange);}
+.nav-logo .t3{font-family:'Dancing Script',cursive;font-size:16px;color:var(--gold);}
+
+.nav-section{padding:6px 20px 2px;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,140,0,0.35);margin-top:12px;}
+nav a{display:block;padding:7px 20px;font-size:12px;color:var(--muted);text-decoration:none;transition:.15s;border-left:2px solid transparent;}
+nav a:hover{color:var(--gold);border-left-color:var(--orange);background:rgba(255,140,0,0.04);}
+nav a.active{color:var(--gold);border-left-color:var(--orange);}
+
+/* ── MAIN ── */
+main{margin-left:260px;padding:48px 56px;max-width:1100px;}
+
+/* ── HERO ── */
+.hero{margin-bottom:56px;padding-bottom:40px;border-bottom:1px solid var(--border);}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.hero h1{font-size:48px;font-weight:900;line-height:1;color:#fff;margin-bottom:8px;}
+.hero h1 span{font-family:'Dancing Script',cursive;font-size:40px;color:var(--gold);font-weight:600;}
+.hero p{font-size:15px;color:var(--muted);max-width:640px;margin-top:16px;}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;}
+.badge-orange{background:rgba(255,140,0,0.12);border:1px solid rgba(255,140,0,0.3);color:var(--gold);}
+.badge-green{background:rgba(93,219,143,0.1);border:1px solid rgba(93,219,143,0.3);color:var(--green);}
+.badge-blue{background:rgba(108,180,255,0.1);border:1px solid rgba(108,180,255,0.3);color:var(--blue);}
+
+/* ── SECTIONS ── */
+.section{margin-bottom:64px;}
+h2{font-size:26px;font-weight:900;color:#fff;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+h2 .num{width:32px;height:32px;background:linear-gradient(135deg,#a84800,var(--orange2));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;flex-shrink:0;}
+h3{font-size:16px;font-weight:700;color:var(--gold);margin:28px 0 12px;letter-spacing:.5px;}
+h4{font-size:13px;font-weight:700;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:2px;margin:20px 0 8px;}
+p{color:var(--muted);font-size:14px;margin-bottom:12px;}
+
+/* ── FILE CARD ── */
+.file-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:0 10px 10px 0;padding:20px 24px;margin-bottom:16px;}
+.file-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.file-name{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:#fff;background:rgba(255,140,0,0.08);border-radius:6px;padding:5px 12px;}
+.file-type{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+.type-full{color:#ff9966;}
+.type-transparent{color:var(--green);}
+
+/* ── PARAM TABLE ── */
+table{width:100%;border-collapse:collapse;margin-bottom:8px;}
+thead th{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,180,80,0.4);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);}
+tbody td{font-size:13px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;}
+tbody tr:last-child td{border-bottom:none;}
+.col-param{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue);}
+.col-where{color:rgba(255,255,255,0.6);font-size:12px;}
+.col-default{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,180,80,0.6);}
+.col-desc{color:var(--muted);font-size:12px;}
+.edit-icon{display:inline-block;width:18px;height:18px;background:rgba(255,140,0,0.15);border-radius:3px;text-align:center;font-size:10px;line-height:18px;margin-right:4px;}
+
+/* ── CODE ── */
+pre{background:#050100;border:1px solid var(--border);border-radius:8px;padding:16px 20px;overflow-x:auto;margin:12px 0 20px;}
+code{font-family:'JetBrains Mono',monospace;font-size:12px;color:#f0ead8;}
+.kw{color:#ff8c00;} .str{color:#5ddb8f;} .cmt{color:rgba(255,255,255,0.25);font-style:italic;}
+.key{color:#6cb4ff;} .val{color:#ffb347;}
+
+/* ── STEPS ── */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.step{display:flex;align-items:flex-start;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 18px;}
+.step::before{counter-increment:step;content:counter(step);width:26px;height:26px;background:linear-gradient(135deg,#a84800,var(--orange2));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;flex-shrink:0;line-height:26px;text-align:center;}
+.step-text{font-size:13px;color:var(--text);}
+.step-text strong{color:var(--gold);}
+.step-text code{font-family:'JetBrains Mono',monospace;background:rgba(255,140,0,0.1);border-radius:4px;padding:1px 6px;font-size:11px;color:var(--gold);}
+
+/* ── ALERT BOXES ── */
+.info,.warn,.tip{border-radius:8px;padding:14px 18px;margin:14px 0;font-size:13px;display:flex;gap:12px;align-items:flex-start;}
+.info{background:rgba(108,180,255,0.07);border:1px solid rgba(108,180,255,0.2);color:rgba(200,225,255,0.8);}
+.warn{background:rgba(255,107,107,0.07);border:1px solid rgba(255,107,107,0.2);color:rgba(255,200,200,0.8);}
+.tip{background:rgba(93,219,143,0.07);border:1px solid rgba(93,219,143,0.2);color:rgba(200,255,220,0.8);}
+.info-icon{font-size:16px;flex-shrink:0;}
+
+/* ── OBS SCENE ── */
+.scene-block{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:12px;}
+.scene-name{font-size:14px;font-weight:900;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.scene-num{width:28px;height:28px;background:rgba(255,140,0,0.15);border:1px solid rgba(255,140,0,0.3);border-radius:6px;font-size:12px;font-weight:900;color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.layer-list{display:flex;flex-direction:column;gap:6px;}
+.layer{display:flex;align-items:center;gap:10px;font-size:12px;padding:6px 10px;border-radius:6px;background:rgba(0,0,0,0.2);}
+.layer-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dot-camera{background:#6cb4ff;}
+.dot-overlay{background:var(--orange);}
+.dot-full{background:rgba(255,255,255,0.3);}
+.dot-dynamic{background:var(--green);}
+.dot-bible{background:#4ade80;}
+.layer-name{flex:1;color:var(--text);}
+.layer-type{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+
+/* ── URL PARAM ── */
+.url-box{background:#050100;border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin:12px 0;font-family:'JetBrains Mono',monospace;font-size:12px;word-break:break-all;color:var(--muted);}
+.url-box .base{color:#fff;}
+.url-box .sep{color:var(--orange);}
+.url-box .param-name{color:var(--blue);}
+.url-box .param-val{color:var(--green);}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(255,140,0,0.2);border-radius:2px;}
+
+@media(max-width:900px){nav{display:none;}main{margin-left:0;padding:24px;}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="t1">Impact Centre Chrétien</div>
+    <div class="t2">ICC PRAYER KIT</div>
+    <div class="t3">Documentation</div>
+  </div>
+  <div class="nav-section">Démarrage</div>
+  <a href="#quickstart">Lancement rapide</a>
+  <a href="#arborescence">Arborescence</a>
+  <div class="nav-section">Overlays statiques</div>
+  <a href="#s01">01 · Attente</a>
+  <a href="#s02">02 · Overlay principal</a>
+  <a href="#s03">03 · Lower third</a>
+  <a href="#s04">04 · Timer</a>
+  <a href="#s05">05 · Outro</a>
+  <a href="#s06">06 · WhatsApp CTA</a>
+  <a href="#s07">07 · Cadre webcam</a>
+  <a href="#s08">08 · Verset</a>
+  <a href="#s09">09 · Points de prière</a>
+  <a href="#s10">10 · Alertes</a>
+  <a href="#s11">11 · Chat box</a>
+  <a href="#s12">12 · Pause musicale</a>
+  <div class="nav-section">Overlays dynamiques</div>
+  <a href="#prayer-live">Points prière (live)</a>
+  <a href="#claude-overlay">Claude IA overlay</a>
+  <div class="nav-section">Templates</div>
+  <a href="#verse-template">08 · Verset template</a>
+  <a href="#elements">Éléments séparés</a>
+  <div class="nav-section">Dashboard & Server</div>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#server">Serveur Node.js</a>
+  <div class="nav-section">Outils externes</div>
+  <a href="#bible-plugin">Bible Plugin</a>
+  <a href="#freeshow">FreeShow</a>
+  <div class="nav-section">OBS</div>
+  <a href="#obs-profil">Profil</a>
+  <a href="#obs-scenes">Scènes</a>
+  <a href="#obs-dock">Dock Bible</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Documentation complète</div>
+  <h1>ICC Prayer Kit <span>· Prière du Midi</span></h1>
+  <p>Tous les paramètres, configurations et variables éditables pour le setup live de prière d'ICC Bordeaux-Ville.</p>
+  <div class="badge-row">
+    <span class="badge badge-orange">OBS 32+</span>
+    <span class="badge badge-orange">1920×1080</span>
+    <span class="badge badge-green">Node.js 18+</span>
+    <span class="badge badge-green">YouTube RTMPS</span>
+    <span class="badge badge-blue">Claude Opus 4.8</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- QUICKSTART -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="quickstart">
+  <h2><span class="num">0</span>Lancement rapide</h2>
+
+  <h3>Prérequis</h3>
+  <table>
+    <thead><tr><th>Outil</th><th>Version</th><th>Rôle</th><th>Où télécharger</th></tr></thead>
+    <tbody>
+      <tr><td>OBS Studio</td><td>29+</td><td>Streaming / enregistrement</td><td>obsproject.com</td></tr>
+      <tr><td>Node.js</td><td>18+</td><td>Serveur dashboard + Claude</td><td>nodejs.org</td></tr>
+      <tr><td>FreeShow</td><td>dernière</td><td>Chants / diapositives</td><td>freeshow.app</td></tr>
+      <tr><td>Clé Anthropic</td><td>—</td><td>Claude IA overlay</td><td>console.anthropic.com</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Lancer le kit (Mac)</h3>
+  <div class="steps">
+    <div class="step"><div class="step-text">Définir la clé API : <code>export ANTHROPIC_API_KEY="sk-ant-..."</code> dans <code>~/.zshrc</code></div></div>
+    <div class="step"><div class="step-text">Ouvrir un terminal dans <code>~/projects/icc-prayer-kit/</code></div></div>
+    <div class="step"><div class="step-text">Lancer : <code>./start.sh</code> — le dashboard s'ouvre à <strong>http://localhost:3000</strong></div></div>
+    <div class="step"><div class="step-text">Dans OBS : <strong>Collection de scènes → ICC — Prière du Midi</strong></div></div>
+    <div class="step"><div class="step-text">Dans OBS : <strong>Profil → ICC - Prière du Midi</strong></div></div>
+    <div class="step"><div class="step-text">Renseigner la clé stream YouTube dans OBS → <strong>Paramètres → Stream</strong></div></div>
+  </div>
+
+  <h3>Lancer le kit (Windows)</h3>
+  <div class="steps">
+    <div class="step"><div class="step-text">Ajouter <code>ANTHROPIC_API_KEY</code> dans les variables d'environnement système</div></div>
+    <div class="step"><div class="step-text">Double-cliquer sur <code>start.bat</code> dans <code>icc-prayer-kit\</code></div></div>
+    <div class="step"><div class="step-text">Le navigateur s'ouvre sur <strong>http://localhost:3000</strong></div></div>
+  </div>
+
+  <div class="warn"><span class="info-icon">⚠</span>Le serveur Node.js doit rester ouvert pendant tout le stream pour que les overlays dynamiques fonctionnent (points de prière live + Claude IA).</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ARBORESCENCE -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="arborescence">
+  <h2><span class="num">→</span>Arborescence</h2>
+<pre><code><span class="cmt">── Downloads/ICC-GenerateAI-Overlay-Youtube/</span>
+   ├── 01_waiting_screen.html       <span class="cmt">Plein écran — avant le live</span>
+   ├── 02_main_overlay.html         <span class="cmt">Transparent — logo + horloge + verset</span>
+   ├── 03_lower_third.html          <span class="cmt">Transparent — bandeau thème</span>
+   ├── 04_timer_overlay.html        <span class="cmt">Transparent — timer haut-droit</span>
+   ├── 05_outro_screen.html         <span class="cmt">Plein écran — fin</span>
+   ├── 06_whatsapp_cta.html         <span class="cmt">Transparent — CTA WhatsApp</span>
+   ├── 07_webcam_frame.html         <span class="cmt">Transparent — cadre caméra</span>
+   ├── 08_verse_display.html        <span class="cmt">Plein écran — verset complet</span>
+   ├── 08_verse_display_bg.html     <span class="cmt">Plein écran — fond seul</span>
+   ├── 09_prayer_points.html        <span class="cmt">Plein écran — points de prière statiques</span>
+   ├── 10_alerts.html               <span class="cmt">Transparent — alertes animées</span>
+   ├── 11_chat_box.html             <span class="cmt">Transparent — chat prière</span>
+   ├── 12_pause_screen.html         <span class="cmt">Plein écran — pause musicale</span>
+   ├── 08_verset_elements/          <span class="cmt">Calques séparés du verset</span>
+   ├── 08_verset_template/          <span class="cmt">Template vierge avec slots URL</span>
+   ├── 09_prayer_elements/          <span class="cmt">Calques séparés des points de prière</span>
+   └── DOCUMENTATION.html           <span class="cmt">Ce fichier</span>
+
+<span class="cmt">── projects/icc-prayer-kit/</span>
+   ├── server.js                    <span class="cmt">Serveur Express + Claude API</span>
+   ├── session.json                 <span class="cmt">Données session (auto-généré)</span>
+   ├── start.sh / start.bat         <span class="cmt">Lanceurs</span>
+   └── public/
+       ├── index.html               <span class="cmt">Dashboard de contrôle</span>
+       ├── overlay-prayer-points.html  <span class="cmt">Points de prière live (OBS)</span>
+       └── overlay-claude.html      <span class="cmt">Claude IA overlay (OBS)</span>
+
+<span class="cmt">── OBS : ~/Library/Application Support/obs-studio/</span>
+   ├── basic/profiles/ICC - Prière du Midi/
+   └── basic/scenes/ICC-Prière-du-Midi.json</code></pre>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- OVERLAYS STATIQUES -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="s01">
+  <h2><span class="num">1</span>01 · Waiting Screen (Attente)</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">01_waiting_screen.html</span>
+      <span class="file-type type-full">■ Plein écran opaque</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Valeur actuelle</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">id="countdown-target"</td><td class="col-where">JS : <code>targetTime</code></td><td class="col-default">12:30</td><td class="col-desc">Heure cible du compte à rebours (format HH:MM)</td></tr>
+        <tr><td class="col-param">id="show-title"</td><td class="col-where">HTML ligne ~85</td><td class="col-default">PRIÈRE du Midi</td><td class="col-desc">Titre principal affiché au centre</td></tr>
+        <tr><td class="col-param">id="show-subtitle"</td><td class="col-where">HTML ligne ~88</td><td class="col-default">Impact Centre Chrétien</td><td class="col-desc">Sous-titre sous le titre principal</td></tr>
+        <tr><td class="col-param">texte bas</td><td class="col-where">HTML : .bottom-pill</td><td class="col-default">Le live commence bientôt !</td><td class="col-desc">Message dans la pilule blanche du bas</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="s02">
+  <h2><span class="num">2</span>02 · Overlay Principal</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">02_main_overlay.html</span>
+      <span class="file-type type-transparent">◻ Transparent</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Valeur actuelle</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">id="verse-text"</td><td class="col-where">HTML ligne ~110</td><td class="col-default">Entrez dans ses portes…</td><td class="col-desc">Texte du verset dans la barre du bas</td></tr>
+        <tr><td class="col-param">id="verse-ref"</td><td class="col-where">HTML ligne ~111</td><td class="col-default">Psaume 100:4</td><td class="col-desc">Référence biblique affichée dans la pilule orange</td></tr>
+        <tr><td class="col-param">id="speaker-name"</td><td class="col-where">HTML ligne ~95</td><td class="col-default">Pasteur …</td><td class="col-desc">Nom du présentateur affiché en haut-gauche</td></tr>
+        <tr><td class="col-param">id="show-name"</td><td class="col-where">HTML ligne ~98</td><td class="col-default">Prière du Midi</td><td class="col-desc">Nom du programme affiché en haut-droite</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="s03">
+  <h2><span class="num">3</span>03 · Lower Third (Bandeau thème)</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">03_lower_third.html</span>
+      <span class="file-type type-transparent">◻ Transparent</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Valeur actuelle</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">id="theme-title"</td><td class="col-where">HTML ligne ~70</td><td class="col-default">La puissance de la prière</td><td class="col-desc">Titre principal du thème (grand texte)</td></tr>
+        <tr><td class="col-param">id="theme-subtitle"</td><td class="col-where">HTML ligne ~71</td><td class="col-default">Matthieu 7:7-8</td><td class="col-desc">Sous-titre ou verset de référence</td></tr>
+        <tr><td class="col-param">id="theme-label"</td><td class="col-where">HTML ligne ~68</td><td class="col-default">Thème du jour</td><td class="col-desc">Étiquette au-dessus du titre</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="s04">
+  <h2><span class="num">4</span>04 · Timer Overlay</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">04_timer_overlay.html</span>
+      <span class="file-type type-transparent">◻ Transparent — haut-droit</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Valeur actuelle</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">endTime</td><td class="col-where">JS : <code>const endTime</code></td><td class="col-default">13:30</td><td class="col-desc">Heure de fin de session (calcule le compte à rebours)</td></tr>
+        <tr><td class="col-param">sessionDuration</td><td class="col-where">JS : <code>const totalMinutes</code></td><td class="col-default">60</td><td class="col-desc">Durée totale en minutes (pour l'arc de progression)</td></tr>
+      </tbody>
+    </table>
+    <div class="tip"><span class="info-icon">💡</span>Le timer change de couleur automatiquement quand il reste moins de 5 minutes.</div>
+  </div>
+</div>
+
+<div class="section" id="s05">
+  <h2><span class="num">5</span>05 · Outro Screen</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">05_outro_screen.html</span>
+      <span class="file-type type-full">■ Plein écran opaque</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Valeur actuelle</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">Texte principal</td><td class="col-where">HTML : .outro-title</td><td class="col-default">À BIENTÔT !</td><td class="col-desc">Grand titre de fin</td></tr>
+        <tr><td class="col-param">Prochaine session</td><td class="col-where">HTML : .next-session</td><td class="col-default">Demain · 12h30</td><td class="col-desc">Info prochaine session dans la pilule</td></tr>
+        <tr><td class="col-param">Infos bas (3 colonnes)</td><td class="col-where">HTML : .footer-cols</td><td class="col-default">Lieu · Transport · Réseaux</td><td class="col-desc">3 blocs d'informations en bas</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="s06">
+  <h2><span class="num">6</span>06 · WhatsApp CTA</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">06_whatsapp_cta.html</span>
+      <span class="file-type type-transparent">◻ Transparent</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Valeur actuelle</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">Titre CTA</td><td class="col-where">HTML : .cta-title</td><td class="col-default">Abonnez-vous à la chaîne WhatsApp ICC Bordeaux</td><td class="col-desc">Texte principal de l'appel à l'action</td></tr>
+        <tr><td class="col-param">QR Code</td><td class="col-where">HTML : img.qr-code</td><td class="col-default">—</td><td class="col-desc">Remplacer l'image src par ton QR code WhatsApp</td></tr>
+        <tr><td class="col-param">Lien WhatsApp</td><td class="col-where">HTML : .cta-link</td><td class="col-default">wa.me/…</td><td class="col-desc">URL du groupe/canal WhatsApp</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="s07">
+  <h2><span class="num">7</span>07 · Cadre Webcam</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">07_webcam_frame.html</span>
+      <span class="file-type type-transparent">◻ Transparent — bas-gauche</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Valeur actuelle</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">id="speaker-name"</td><td class="col-where">HTML ligne ~85</td><td class="col-default">Pasteur …</td><td class="col-desc">Nom affiché dans la pilule sous le cadre</td></tr>
+        <tr><td class="col-param">id="speaker-role"</td><td class="col-where">HTML ligne ~86</td><td class="col-default">Animateur</td><td class="col-desc">Rôle / titre affiché sous le nom</td></tr>
+        <tr><td class="col-param">Dimensions cadre</td><td class="col-where">CSS : .webcam-frame</td><td class="col-default">420×300px</td><td class="col-desc">Adapter à la taille de ta caméra dans OBS</td></tr>
+        <tr><td class="col-param">Position</td><td class="col-where">CSS : bottom/left</td><td class="col-default">bottom:60px left:60px</td><td class="col-desc">Position du cadre sur l'écran</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="s08">
+  <h2><span class="num">8</span>08 · Affichage Verset</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">08_verse_display.html</span>
+      <span class="file-type type-full">■ Plein écran opaque</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Valeur actuelle</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">id="bible-version"</td><td class="col-where">HTML ligne ~138</td><td class="col-default">LSG</td><td class="col-desc">Traduction (LSG, NEG, BDS, TOB…)</td></tr>
+        <tr><td class="col-param">id="bible-ref"</td><td class="col-where">HTML ligne ~139</td><td class="col-default">Jean 3:16</td><td class="col-desc">Référence courte dans le badge haut-droit</td></tr>
+        <tr><td class="col-param">id="verse-text"</td><td class="col-where">HTML ligne ~146</td><td class="col-default">Car Dieu a tant aimé…</td><td class="col-desc">Texte complet du verset (grand format)</td></tr>
+        <tr><td class="col-param">id="ref-pill"</td><td class="col-where">HTML ligne ~153</td><td class="col-default">Jean 3 : 16</td><td class="col-desc">Référence stylisée dans la pilule centrale</td></tr>
+        <tr><td class="col-param">Label bas</td><td class="col-where">HTML : .bottom-label</td><td class="col-default">Prière du Midi · 12h30…</td><td class="col-desc">Texte informatif en bas de page</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="s09">
+  <h2><span class="num">9</span>09 · Points de Prière (statique)</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">09_prayer_points.html</span>
+      <span class="file-type type-full">■ Plein écran opaque</span>
+    </div>
+    <p>Modifier chaque point directement dans le HTML. Pour chaque <code>.point-item</code> :</p>
+    <table>
+      <thead><tr><th>Élément</th><th>Sélecteur</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">.point-title</td><td class="col-where">texte interne</td><td class="col-desc">Titre du point en majuscules</td></tr>
+        <tr><td class="col-param">.point-desc</td><td class="col-where">texte interne</td><td class="col-desc">Description courte du point</td></tr>
+        <tr><td class="col-param">.point-verse</td><td class="col-where">texte interne</td><td class="col-desc">Référence biblique du point</td></tr>
+        <tr><td class="col-param">classe état</td><td class="col-where">sur .point-item</td><td class="col-desc"><code>""</code> = en attente · <code>"active"</code> = en cours · <code>"done"</code> = terminé</td></tr>
+      </tbody>
+    </table>
+    <div class="info"><span class="info-icon">ℹ</span>Préfère l'overlay dynamique <strong>overlay-prayer-points.html</strong> pour modifier les états en direct sans toucher au HTML.</div>
+  </div>
+</div>
+
+<div class="section" id="s10">
+  <h2><span class="num">10</span>10 · Alertes</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">10_alerts.html</span>
+      <span class="file-type type-transparent">◻ Transparent — haut-centre</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">Noms spectateurs</td><td class="col-where">JS : <code>const alerts[]</code></td><td class="col-desc">Tableau des noms à faire défiler</td></tr>
+        <tr><td class="col-param">Intervalle rotation</td><td class="col-where">JS : <code>setInterval(..., 6000)</code></td><td class="col-desc">Durée d'affichage de chaque alerte (ms)</td></tr>
+        <tr><td class="col-param">Types d'alertes</td><td class="col-where">HTML : .alert-viewer / .alert-prayer / .alert-share</td><td class="col-desc">3 styles : spectateur (orange) · prière (violet) · partage (vert)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="s11">
+  <h2><span class="num">11</span>11 · Chat Box</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">11_chat_box.html</span>
+      <span class="file-type type-transparent">◻ Transparent — haut-droit</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">Messages</td><td class="col-where">HTML : .message-item</td><td class="col-desc">Dupliquer/modifier les blocs message (avatar + nom + texte)</td></tr>
+        <tr><td class="col-param">Titre header</td><td class="col-where">HTML : .chat-header-title</td><td class="col-desc">Ex : "Chat – Demandes de prière"</td></tr>
+        <tr><td class="col-param">Compteur viewers</td><td class="col-where">HTML : .viewer-count</td><td class="col-desc">Nombre de spectateurs affiché en bas</td></tr>
+        <tr><td class="col-param">Messages prière</td><td class="col-where">class="prayer" sur .message-item</td><td class="col-desc">Style spécial italic + bordure orange pour les demandes de prière</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="s12">
+  <h2><span class="num">12</span>12 · Pause Musicale</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">12_pause_screen.html</span>
+      <span class="file-type type-full">■ Plein écran opaque</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Où modifier</th><th>Valeur actuelle</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">Durée pause</td><td class="col-where">JS : <code>let secs = 5 * 60</code></td><td class="col-default">5 minutes</td><td class="col-desc">Durée du compte à rebours de reprise</td></tr>
+        <tr><td class="col-param">Titre</td><td class="col-where">HTML : .pause-title</td><td class="col-default">Pause Musicale</td><td class="col-desc">Titre principal de l'écran pause</td></tr>
+        <tr><td class="col-param">Verset bas</td><td class="col-where">HTML : .pause-verse</td><td class="col-default">Psaume 150…</td><td class="col-desc">Citation biblique affichée pendant la pause</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- OVERLAYS DYNAMIQUES -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="prayer-live">
+  <h2><span class="num">★</span>Points de Prière — Live</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">http://localhost:3000/overlay-prayer-points.html</span>
+      <span class="file-type type-transparent">◻ Plein écran — données live</span>
+    </div>
+    <p>Cet overlay lit les données du serveur en temps réel via SSE. Il se met à jour automatiquement dès que tu sauvegardes la session depuis le dashboard.</p>
+    <table>
+      <thead><tr><th>Donnée</th><th>Modifié depuis</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">Thème</td><td class="col-where">Dashboard → champ Thème</td><td class="col-desc">Affiché sous "PRIÈRE du Midi"</td></tr>
+        <tr><td class="col-param">5 points de prière</td><td class="col-where">Dashboard → cards 01–05</td><td class="col-desc">Titre + description + verset de chaque point</td></tr>
+        <tr><td class="col-param">État des points</td><td class="col-where">Dashboard → sélecteur ⏳▶✓</td><td class="col-desc">pending / active / done — mise à jour instantanée dans OBS</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section" id="claude-overlay">
+  <h2><span class="num">★</span>Claude IA Overlay</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">http://localhost:3000/overlay-claude.html</span>
+      <span class="file-type type-transparent">◻ Transparent — bas de l'écran</span>
+    </div>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Valeur</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">Modèle</td><td class="col-default">claude-opus-4-8</td><td class="col-desc">Modèle Anthropic utilisé</td></tr>
+        <tr><td class="col-param">max_tokens</td><td class="col-default">512</td><td class="col-desc">Longueur max de la réponse (court = mieux pour un overlay)</td></tr>
+        <tr><td class="col-param">Prompt système</td><td class="col-default">Assistant prière ICC…</td><td class="col-desc">Personnalisable dans l'onglet Claude du dashboard</td></tr>
+        <tr><td class="col-param">Délai de masquage</td><td class="col-default">9 secondes</td><td class="col-desc">L'overlay disparaît 9s après la fin de la réponse (modifier dans overlay-claude.html ligne ~95)</td></tr>
+        <tr><td class="col-param">Port serveur</td><td class="col-default">3000</td><td class="col-desc">Changer via <code>PORT=3001 node server.js</code> si conflit</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- TEMPLATE VERSET -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="verse-template">
+  <h2><span class="num">T</span>Template Verset (slots URL)</h2>
+  <div class="file-card">
+    <div class="file-card-header">
+      <span class="file-name">08_verset_template/08_verse_template.html</span>
+      <span class="file-type type-full">■ Plein écran — 5 slots</span>
+    </div>
+    <p>Remplir via paramètres URL — aucune édition du fichier nécessaire.</p>
+
+    <h4>Paramètres URL disponibles</h4>
+    <table>
+      <thead><tr><th>Paramètre</th><th>Exemple</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td class="col-param">version</td><td class="col-default">LSG</td><td class="col-desc">Traduction biblique (badge haut-droit, ligne 1)</td></tr>
+        <tr><td class="col-param">ref</td><td class="col-default">Jean 3:16</td><td class="col-desc">Référence courte (badge haut-droit, ligne 2)</td></tr>
+        <tr><td class="col-param">verse</td><td class="col-default">Car Dieu a tant aimé…</td><td class="col-desc">Texte complet du verset (zone centrale)</td></tr>
+        <tr><td class="col-param">pill</td><td class="col-default">Jean 3 : 16</td><td class="col-desc">Référence stylisée (pilule centrale)</td></tr>
+        <tr><td class="col-param">label</td><td class="col-default">Prière du Midi…</td><td class="col-desc">Label bas de page (optionnel)</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Exemple d'URL complète</h4>
+    <div class="url-box">
+      <span class="base">file:///Users/nganotsaghe/Downloads/ICC-GenerateAI-Overlay-Youtube/08_verset_template/08_verse_template.html</span><span class="sep">?</span><span class="param-name">version</span>=<span class="param-val">LSG</span><span class="sep">&amp;</span><span class="param-name">ref</span>=<span class="param-val">Jean%203%3A16</span><span class="sep">&amp;</span><span class="param-name">verse</span>=<span class="param-val">Car%20Dieu%20a%20tant%20aim%C3%A9%20le%20monde…</span><span class="sep">&amp;</span><span class="param-name">pill</span>=<span class="param-val">Jean%203%20%3A%2016</span>
+    </div>
+    <div class="info"><span class="info-icon">ℹ</span>Colle cette URL directement dans le champ URL de la source Navigateur OBS. Change les valeurs dans l'URL sans éditer le fichier.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- ÉLÉMENTS SÉPARÉS -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="elements">
+  <h2><span class="num">E</span>Éléments séparés (calques OBS)</h2>
+
+  <h3>Dossier 08_verset_elements/</h3>
+  <table>
+    <thead><tr><th>Fichier</th><th>Fond</th><th>Élément</th><th>Editable</th></tr></thead>
+    <tbody>
+      <tr><td class="col-param">01_fond.html</td><td>■ Opaque</td><td>Fond brun-orange + dégradés</td><td>—</td></tr>
+      <tr><td class="col-param">02_barres_oranges.html</td><td>◻</td><td>Barres top/bottom + ligne centrale</td><td>—</td></tr>
+      <tr><td class="col-param">03_logo_icc.html</td><td>◻</td><td>Logo ICC haut-gauche</td><td>Nom église</td></tr>
+      <tr><td class="col-param">04_badge_reference.html</td><td>◻</td><td>Badge orange haut-droit</td><td class="col-param">id="bible-version" id="bible-ref"</td></tr>
+      <tr><td class="col-param">05_guillemets.html</td><td>◻</td><td>Guillemets décoratifs géants</td><td>—</td></tr>
+      <tr><td class="col-param">06_texte_verset.html</td><td>◻</td><td>Texte du verset</td><td class="col-param">id="verse-text"</td></tr>
+      <tr><td class="col-param">07_pill_reference.html</td><td>◻</td><td>Pilule de référence centrale</td><td class="col-param">id="ref-pill"</td></tr>
+      <tr><td class="col-param">08_label_bas.html</td><td>◻</td><td>Label informatif bas</td><td class="col-param">.bottom-label</td></tr>
+      <tr><td class="col-param">09_bouton_abonnement.html</td><td>◻</td><td>Bouton rouge bas-droit</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Dossier 09_prayer_elements/</h3>
+  <table>
+    <thead><tr><th>Fichier</th><th>Fond</th><th>Élément</th><th>Editable</th></tr></thead>
+    <tbody>
+      <tr><td class="col-param">01_fond.html</td><td>■ Opaque</td><td>Fond brun-orange + dégradés</td><td>—</td></tr>
+      <tr><td class="col-param">02_barres_oranges.html</td><td>◻</td><td>Barres orange haut/bas</td><td>—</td></tr>
+      <tr><td class="col-param">03_topbar.html</td><td>◻</td><td>Logo ICC + badge EN DIRECT</td><td>Nom église</td></tr>
+      <tr><td class="col-param">04_diviseur_vertical.html</td><td>◻</td><td>Ligne orange séparatrice</td><td>—</td></tr>
+      <tr><td class="col-param">05_panneau_titre.html</td><td>◻</td><td>"PRIÈRE du Midi" + date + heure</td><td>Heure JS</td></tr>
+      <tr><td class="col-param">06_points_priere.html</td><td>◻</td><td>Les 5 points de prière</td><td class="col-param">.point-title .point-desc .point-verse + classe état</td></tr>
+      <tr><td class="col-param">07_bouton_abonnement.html</td><td>◻</td><td>Bouton rouge bas-droit</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- DASHBOARD -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="dashboard">
+  <h2><span class="num">D</span>Dashboard — http://localhost:3000</h2>
+  <table>
+    <thead><tr><th>Champ</th><th>Effet</th><th>Fichier impacté</th></tr></thead>
+    <tbody>
+      <tr><td class="col-param">Prédicateur / Animateur</td><td class="col-where">Nom affiché sur l'overlay points de prière</td><td class="col-desc">overlay-prayer-points.html (live)</td></tr>
+      <tr><td class="col-param">Thème du jour</td><td class="col-where">Affiché sous "PRIÈRE du Midi"</td><td class="col-desc">overlay-prayer-points.html (live)</td></tr>
+      <tr><td class="col-param">Verset du jour (ref)</td><td class="col-where">Référence biblique de session</td><td class="col-desc">session.json (sauvegardé)</td></tr>
+      <tr><td class="col-param">Verset du jour (texte)</td><td class="col-where">Texte du verset de session</td><td class="col-desc">session.json (sauvegardé)</td></tr>
+      <tr><td class="col-param">Points 01–05 (titre)</td><td class="col-where">Titre en majuscules du point</td><td class="col-desc">overlay-prayer-points.html (live)</td></tr>
+      <tr><td class="col-param">Points 01–05 (desc)</td><td class="col-where">Description courte sous le titre</td><td class="col-desc">overlay-prayer-points.html (live)</td></tr>
+      <tr><td class="col-param">Points 01–05 (verset)</td><td class="col-where">Référence biblique du point</td><td class="col-desc">overlay-prayer-points.html (live)</td></tr>
+      <tr><td class="col-param">État ⏳ / ▶ / ✓</td><td class="col-where">Mise à jour instantanée dans OBS</td><td class="col-desc">overlay-prayer-points.html (SSE)</td></tr>
+      <tr><td class="col-param">Prompt Claude</td><td class="col-where">Envoie une question à Claude, réponse streamée dans OBS</td><td class="col-desc">overlay-claude.html (SSE)</td></tr>
+      <tr><td class="col-param">Prompt système (Claude)</td><td class="col-where">Personnalise le comportement de Claude pour la session</td><td class="col-desc">server.js (runtime)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- SERVEUR -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="server">
+  <h2><span class="num">S</span>Serveur Node.js</h2>
+  <table>
+    <thead><tr><th>Variable d'environnement</th><th>Valeur par défaut</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td class="col-param">ANTHROPIC_API_KEY</td><td class="col-default">— (obligatoire)</td><td class="col-desc">Clé API Anthropic pour Claude. Obtenir sur console.anthropic.com</td></tr>
+      <tr><td class="col-param">PORT</td><td class="col-default">3000</td><td class="col-desc">Port du serveur. Changer si conflit : <code>PORT=3001 node server.js</code></td></tr>
+    </tbody>
+  </table>
+
+  <h4>Endpoints API</h4>
+  <table>
+    <thead><tr><th>Route</th><th>Méthode</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td class="col-param">GET /</td><td>GET</td><td class="col-desc">Dashboard de contrôle</td></tr>
+      <tr><td class="col-param">GET /session</td><td>GET</td><td class="col-desc">Retourne les données de session en JSON</td></tr>
+      <tr><td class="col-param">POST /session</td><td>POST</td><td class="col-desc">Sauvegarde la session, diffuse via SSE à tous les overlays</td></tr>
+      <tr><td class="col-param">POST /session/state</td><td>POST</td><td class="col-desc">Mise à jour d'un état de point (<code>{index, state}</code>)</td></tr>
+      <tr><td class="col-param">POST /ask</td><td>POST</td><td class="col-desc">Envoie un prompt à Claude, streame la réponse via SSE</td></tr>
+      <tr><td class="col-param">GET /events</td><td>SSE</td><td class="col-desc">Stream d'événements temps réel (session + Claude tokens)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Format session.json</h4>
+<pre><code>{
+  <span class="key">"speaker"</span>: <span class="str">"Pasteur Jean Dupont"</span>,
+  <span class="key">"theme"</span>:   <span class="str">"La puissance de la prière persistante"</span>,
+  <span class="key">"versetRef"</span>:  <span class="str">"Psaume 100:4"</span>,
+  <span class="key">"versetText"</span>: <span class="str">"Entrez dans ses portes avec des actions de grâces…"</span>,
+  <span class="key">"points"</span>: [
+    {
+      <span class="key">"num"</span>:   <span class="str">"01"</span>,
+      <span class="key">"title"</span>: <span class="str">"Louange &amp; Adoration"</span>,
+      <span class="key">"desc"</span>:  <span class="str">"Entrer dans Sa présence avec des actions de grâce"</span>,
+      <span class="key">"verse"</span>: <span class="str">"Psaume 100"</span>,
+      <span class="key">"state"</span>: <span class="str">"pending"</span>  <span class="cmt">// pending | active | done</span>
+    }
+    <span class="cmt">// … points 02 à 05</span>
+  ]
+}</code></pre>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- BIBLE PLUGIN -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="bible-plugin">
+  <h2><span class="num">B</span>Bible Plugin (firstfruitsstudio.com)</h2>
+  <table>
+    <thead><tr><th>URL</th><th>Usage OBS</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td class="col-param">https://firstfruitsstudio.com/obs-bible/browser/</td><td class="col-where">Source Navigateur · 1920×1080</td><td class="col-desc">Affichage du verset sélectionné sur le stream</td></tr>
+      <tr><td class="col-param">https://firstfruitsstudio.com/obs-bible/dock/</td><td class="col-where">Dock OBS ou iframe Dashboard</td><td class="col-desc">Interface de recherche / sélection du verset</td></tr>
+    </tbody>
+  </table>
+  <h4>Ajouter le Dock dans OBS</h4>
+  <div class="steps">
+    <div class="step"><div class="step-text">OBS → menu <strong>Vue</strong> → <strong>Fenêtres ancrables</strong> → <strong>Navigateur personnalisé</strong></div></div>
+    <div class="step"><div class="step-text">Nom : <code>Bible Plugin</code> · URL : <code>https://firstfruitsstudio.com/obs-bible/dock/</code></div></div>
+    <div class="step"><div class="step-text">Ancrer le panneau dans l'interface OBS — il reste ouvert pendant toute la session</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- FREESHOW -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="freeshow">
+  <h2><span class="num">F</span>FreeShow (chants &amp; diapositives)</h2>
+  <table>
+    <thead><tr><th>Paramètre</th><th>Valeur</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td class="col-param">Sortie vers OBS</td><td class="col-default">NDI ou Virtual Camera</td><td class="col-desc">FreeShow → Paramètres → Sorties → activer NDI ou Caméra virtuelle</td></tr>
+      <tr><td class="col-param">Dans OBS</td><td class="col-default">Source NDI ou Capture vidéo</td><td class="col-desc">Ajouter comme source dans la scène souhaitée</td></tr>
+      <tr><td class="col-param">Format Bible</td><td class="col-default">.fsb</td><td class="col-desc">Télécharger les fichiers Bible sur freeshow.app/bibles</td></tr>
+      <tr><td class="col-param">Résolution sortie</td><td class="col-default">1920×1080</td><td class="col-desc">FreeShow → Paramètres → Résolution → 1920×1080</td></tr>
+      <tr><td class="col-param">RemoteShow</td><td class="col-default">http://[IP]:5505</td><td class="col-desc">Contrôle FreeShow depuis un téléphone / tablette</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><span class="info-icon">💡</span>Pour les chants, utilise FreeShow comme source NDI dans la scène <strong>2 · EN DIRECT</strong> en remplacement ou en complément de la caméra.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- OBS PROFIL -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="obs-profil">
+  <h2><span class="num">O</span>Profil OBS — ICC Prière du Midi</h2>
+  <table>
+    <thead><tr><th>Paramètre</th><th>Valeur configurée</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td class="col-param">Résolution de base</td><td class="col-default">1920×1080</td><td class="col-desc">Canvas principal</td></tr>
+      <tr><td class="col-param">Résolution de sortie</td><td class="col-default">1920×1080</td><td class="col-desc">Résolution encodée et streamée</td></tr>
+      <tr><td class="col-param">FPS</td><td class="col-default">30</td><td class="col-desc">Images par seconde</td></tr>
+      <tr><td class="col-param">Encodeur</td><td class="col-default">x264 CBR</td><td class="col-desc">Compatible tous les PC</td></tr>
+      <tr><td class="col-param">Bitrate stream</td><td class="col-default">6 000 kbps</td><td class="col-desc">Qualité 1080p YouTube recommandée</td></tr>
+      <tr><td class="col-param">Bitrate enregistrement</td><td class="col-default">40 000 kbps</td><td class="col-desc">Qualité master local</td></tr>
+      <tr><td class="col-param">Preset x264</td><td class="col-default">veryfast</td><td class="col-desc">Bon équilibre qualité / charge CPU</td></tr>
+      <tr><td class="col-param">Service</td><td class="col-default">YouTube RTMPS</td><td class="col-desc">Protocole sécurisé YouTube</td></tr>
+      <tr><td class="col-param">Clé de stream</td><td class="col-default">— à saisir</td><td class="col-desc">OBS → Paramètres → Stream → Clé de diffusion</td></tr>
+      <tr><td class="col-param">Audio</td><td class="col-default">48 kHz · Stéréo</td><td class="col-desc">Qualité audio standard streaming</td></tr>
+      <tr><td class="col-param">Format enregistrement</td><td class="col-default">.mov (hybrid)</td><td class="col-desc">Dossier : ~/Movies</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><span class="info-icon">⚠</span>La <strong>clé de stream YouTube</strong> n'est jamais sauvegardée ici — la saisir dans OBS → Paramètres → Stream avant chaque live ou utiliser "Se connecter" via OAuth YouTube.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- OBS SCENES -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="obs-scenes">
+  <h2><span class="num">O</span>Collection de scènes OBS</h2>
+  <p>Collection : <strong>ICC — Prière du Midi</strong> — 8 scènes, calques de bas en haut.</p>
+
+  <div class="scene-block">
+    <div class="scene-name"><span class="scene-num">1</span>AVANT — Attente pré-stream</div>
+    <div class="layer-list">
+      <div class="layer"><div class="layer-dot dot-full"></div><span class="layer-name">01 · Attente</span><span class="layer-type">Navigateur · fichier local · 1920×1080</span></div>
+    </div>
+  </div>
+
+  <div class="scene-block">
+    <div class="scene-name"><span class="scene-num">2</span>EN DIRECT — Caméra principale</div>
+    <div class="layer-list">
+      <div class="layer"><div class="layer-dot dot-overlay"></div><span class="layer-name">04 · Timer</span><span class="layer-type">Navigateur · transparent</span></div>
+      <div class="layer"><div class="layer-dot dot-overlay"></div><span class="layer-name">02 · Overlay principal</span><span class="layer-type">Navigateur · transparent</span></div>
+      <div class="layer"><div class="layer-dot dot-overlay"></div><span class="layer-name">07 · Cadre webcam</span><span class="layer-type">Navigateur · transparent</span></div>
+      <div class="layer"><div class="layer-dot dot-camera"></div><span class="layer-name">Caméra</span><span class="layer-type">Capture vidéo (av_capture)</span></div>
+    </div>
+  </div>
+
+  <div class="scene-block">
+    <div class="scene-name"><span class="scene-num">3</span>POINTS DE PRIÈRE — Live</div>
+    <div class="layer-list">
+      <div class="layer"><div class="layer-dot dot-dynamic"></div><span class="layer-name">Points de prière (live)</span><span class="layer-type">Navigateur · http://localhost:3000/overlay-prayer-points.html</span></div>
+    </div>
+  </div>
+
+  <div class="scene-block">
+    <div class="scene-name"><span class="scene-num">4</span>VERSET — Affichage plein écran</div>
+    <div class="layer-list">
+      <div class="layer"><div class="layer-dot dot-full"></div><span class="layer-name">08 · Verset</span><span class="layer-type">Navigateur · fichier local · 1920×1080</span></div>
+    </div>
+  </div>
+
+  <div class="scene-block">
+    <div class="scene-name"><span class="scene-num">5</span>CLAUDE IA — Réponses en direct</div>
+    <div class="layer-list">
+      <div class="layer"><div class="layer-dot dot-dynamic"></div><span class="layer-name">Claude IA overlay</span><span class="layer-type">Navigateur · http://localhost:3000/overlay-claude.html</span></div>
+      <div class="layer"><div class="layer-dot dot-overlay"></div><span class="layer-name">02 · Overlay principal</span><span class="layer-type">Navigateur · transparent</span></div>
+      <div class="layer"><div class="layer-dot dot-camera"></div><span class="layer-name">Caméra</span><span class="layer-type">Capture vidéo</span></div>
+    </div>
+  </div>
+
+  <div class="scene-block">
+    <div class="scene-name"><span class="scene-num">6</span>CTA WHATSAPP</div>
+    <div class="layer-list">
+      <div class="layer"><div class="layer-dot dot-overlay"></div><span class="layer-name">06 · WhatsApp CTA</span><span class="layer-type">Navigateur · transparent</span></div>
+      <div class="layer"><div class="layer-dot dot-overlay"></div><span class="layer-name">02 · Overlay principal</span><span class="layer-type">Navigateur · transparent</span></div>
+      <div class="layer"><div class="layer-dot dot-camera"></div><span class="layer-name">Caméra</span><span class="layer-type">Capture vidéo</span></div>
+    </div>
+  </div>
+
+  <div class="scene-block">
+    <div class="scene-name"><span class="scene-num">7</span>PAUSE MUSICALE</div>
+    <div class="layer-list">
+      <div class="layer"><div class="layer-dot dot-full"></div><span class="layer-name">12 · Pause musicale</span><span class="layer-type">Navigateur · fichier local · 1920×1080</span></div>
+    </div>
+  </div>
+
+  <div class="scene-block">
+    <div class="scene-name"><span class="scene-num">8</span>FIN — Outro</div>
+    <div class="layer-list">
+      <div class="layer"><div class="layer-dot dot-full"></div><span class="layer-name">05 · Outro</span><span class="layer-type">Navigateur · fichier local · 1920×1080</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!-- OBS DOCK -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="section" id="obs-dock">
+  <h2><span class="num">O</span>Dock Bible dans OBS</h2>
+  <div class="steps">
+    <div class="step"><div class="step-text">OBS → menu <strong>Vue</strong> → <strong>Fenêtres ancrables</strong> → <strong>Navigateur personnalisé</strong></div></div>
+    <div class="step"><div class="step-text">Titre : <code>Bible Plugin</code></div></div>
+    <div class="step"><div class="step-text">URL : <code>https://firstfruitsstudio.com/obs-bible/dock/</code></div></div>
+    <div class="step"><div class="step-text">Largeur : <code>350</code> · Hauteur : <code>500</code> · Cliquer OK</div></div>
+    <div class="step"><div class="step-text">Faire glisser le panneau dans l'interface OBS (ancrer à droite ou en bas)</div></div>
+  </div>
+  <div class="info"><span class="info-icon">ℹ</span>Le dock contrôle la source <strong>Bible Plugin</strong> de la scène. Choisir une traduction, saisir une référence, appuyer Entrée → le verset s'affiche instantanément dans OBS.</div>
+</div>
+
+</main>
+
+<script>
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('.section[id]');
+const links = document.querySelectorAll('nav a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
